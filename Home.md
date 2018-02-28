@@ -14,4 +14,5 @@ I am not going to talk much about the theories behind the framework in this arti
 
 ## [[Composition Root]]
 ## [[Svelto.ECS concepts]]
+## [[Communication in Svelto.ECS]]
 
