@@ -4,5 +4,5 @@ Svelto.ECS is the result of years of research and application of the SOLID princ
 
 This wiki is by no means a substitute of the many articles written on the http://www.sebaslab.com/ blog, but it complements them. Anyone who has a good understanding of svelto is free to contribute to it.
 
-##[[Svelto.ECS concepts]]
+## [[Svelto.ECS concepts]]
 
