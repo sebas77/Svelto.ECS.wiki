@@ -174,6 +174,7 @@ Compared to Unity monobehaviours, engines already show the first huge benefit, w
 
 Engines are not supposed to know how to interact with other engines. External communication happens through abstraction and Svelto.ECS solves communication between engines in three different official ways, but I will talk about this later. The best engines are the ones that do not even need to trigger any form of external communication. These engines reflect a well encapsulated behaviour and usually work through a logic loop. Loops are always modeled with a *Svelto.Task task* inside Svelto.ECS applications. Since the player movement must be updated every physic tick, it would be natural to create a task that is executed every physic update. *Svelto.Tasks* allows to run every kind of **IEnumerator **on several types of schedulers. In this case we decide to create a task on the **PhysicScheduler **that allows to update the player position:
 
+```csharp
         public PlayerMovementEngine(IRayCaster raycaster, ITime time)
             {
                 _rayCaster = raycaster;
@@ -206,7 +207,7 @@ Engines are not supposed to know how to interact with other engines. External co
                     yield return null; //don't forget to yield or you will enter in an infinite loop!
                 }
             }
-
+```
 Svelto.Tasks tasks can be executed directly or through **ITaskRoutine** objects. I won't talk much about Svelto.Tasks here as I wrote other articles for it. The reason I decided to use a task routine instead to run the IEnumerator implementation directly is quite discretional. I wanted to show that is possible to start the loop when the player entity is added in the engine and stop it when it is removed. However in order to do so, I need to know when the entity is added and removed.
 
 Svelto.ECS introduces the **Add** and **Remove** callbacks to know when specific entities are added or removed. This is something unique in Svelto.ECS, but it should be used wisely. I have often seen these callbacks being abused, as in many cases is just enough to query entities. Even holding an entity reference as engine field must be seen as an exception more than a rule.
@@ -214,7 +215,7 @@ Svelto.ECS introduces the **Add** and **Remove** callbacks to know when specific
 Only when these callbacks need to be exploited the engine must inherit either from **SingleEntityViewEngine<EntityView> **or a** MultiEntitiesViewEngine<EntityView1,...,EntityViewN>**. Again the use of those should be rare and by no means they intend to communicate what entities the engine is going to handle.
 
 Engines more commonly implement the **IQueryingEntityViewEngine **interface instead. This allows to access the entity database and retrieve data from it. Remember you can always query any entity from inside an engine, but in the moment you are querying an entity that is not compatible with the namespace where the engine lies, then you know you are already doing something wrong. Engines should never assume that the entities are available and they must work on a set of entities. The fact that the game will always have only one player shouldn't be assumed like I am doing in the code example. A very common approach to how to query entities is found in the **EnemyMovementEngine**:
-
+```csharp
         public void Ready()
             {
                 Tick().Run();
@@ -243,7 +244,7 @@ Engines more commonly implement the **IQueryingEntityViewEngine **interface inst
                     yield return null;
                 }
             }
-
+```
 In this case the engine main loop is running directly immediately on the predefined scheduler. **Tick().Run()** shows the shortest way to run an IEnumerator with Svelto.Tasks. The IEnumerator will keep on yielding to the next frame until at least one *Enemy Target *is found. Since we know that there will be always just one target (another not nice assumption), I pickup the first available. While the *Enemy Target *can be just one (although could have been more!), the enemies are many and the engine takes care of the movement logic for all of them. In this case I am cheating, as I am actually using the Unity Nav Mesh System, so all I have to do is just to set the NavMesh destination. To be honest with you, I never used the Unity NavMesh code, so I am not even sure of how it works exactly, this code has been just inherited from the original Survival demo.
 
 <span style="text-decoration: underline;">Note that the component never exposes the Unity navmesh dependency directly</span>. Entity Component, as I will say later, should always expose value types. In this case this rule also allows to keep the code testable, as the field value type **navMeshDestination** could be later implemented without using a Unity Nav Mesh stub.
@@ -307,8 +308,8 @@ This is where the Entity Descriptors actually come to help to put everything tog
 However what an *EntityDescriptor* really does is to build a list of *EntityViews*!!! In the very early stages of the framework development I was letting the coders building this list of EntityViews manually, which was leading to very ugly code as the couldn't visualize anymore what an entity actually was.
 
 This is how the **PlayerEntityDescriptor** looks like:
-
-using Svelto.ECS.Example.Survive.Camera;
+```csharp
+    using Svelto.ECS.Example.Survive.Camera;
     using Svelto.ECS.Example.Survive.HUD;
     using Svelto.ECS.Example.Survive.Enemies;
     using Svelto.ECS.Example.Survive.Sound;
@@ -321,7 +322,7 @@ using Svelto.ECS.Example.Survive.Camera;
 
         }
     }
-
+```
 the *EntityDescriptors* (and the Implementors) are the only classes that can use identifiers from multiple namespaces. In this case the **PlayerEntityDescriptor** defines the list of *EntityViews* to instantiate and inject in the engine when the *PlayerEntity* is built.
 
 ####  
@@ -330,7 +331,8 @@ the *EntityDescriptors* (and the Implementors) are the only classes that can use
 
 The *EntityDescriptorHolder *is an extension for Unity and should be used only in specific cases. The most common one is to create a sort of polymorphism storing the information of the entity to build on the Unity GameObject. In this way the same code can be used to build multiple type of entities. For example, in *Robocraft*, we use a single cube factory that builds all the cubes of the machine. The kind of cube to build is stored in the prefab of the cube itself. However this is fine as long as implementors are the same between the cubes or found on the gameobject as monobehaviours. <span style="text-decoration: underline;">Building entities explicitly is always preferred, so use *EntityDescriptorHolders *only when you have understood Svelto.ECS properly otherwise there is the risk to abuse it</span>. This function from the example shows how to use the class:
 
-        void BuildEntitiesFromScene(UnityContext contextHolder)
+```csharp
+            void BuildEntitiesFromScene(UnityContext contextHolder)
             {
                 //An EntityDescriptorHolder is a special Svelto.ECS class created to exploit
                 //GameObjects to dynamically retrieve the Entity information attached to it.
@@ -357,7 +359,7 @@ The *EntityDescriptorHolder *is an extension for Unity and should be used only i
                         (entityDescriptorHolder as MonoBehaviour).GetComponentsInChildren<IImplementor>());
                 }
             }
-
+```
 Note that with this example I am already using the less preferred, not generic, function **BuildEntity**. I will talk about it in a bit. The Implementors in this case are always monobehaviours in the gameobject. Also this is not a good practice. I actually should remove this code from the example, but left to show you this other case. <span style="text-decoration: underline;">Implementors, as we will see next, should be Monobehaviours only when strictly needed!</span>
 
 ###  
@@ -370,8 +372,8 @@ Before to build our entity, let's define the last concept in Svelto.ECS that is 
 *   Allow to share data between different components, as components expose data through properties, different component properties could return the same implementor field.
 *   Allow to create stub of the entity component interface very easily. This is crucial for leaving the engine code testable.
 *   <span style="text-decoration: underline;">Act as bridge between Svelto.ECS Engines and third party platforms</span>. This characteristic is of fundamental importance. If you need unity to communicate with the engines you don't need to use awkward workarounds, simply create an implementor as **Monobehaviour**. In this way you could use, inside the implementor, Unity callbacks, like **OnTriggerEnter**/**OnTriggerExit** and change data according the Unity callback. Logic should not be used inside these callback, except setting entity components data. Here an example:
-
-    public class EnemyTriggerImplementor : MonoBehaviour, IImplementor, IEnemyTriggerComponent, IEnemyTargetComponent
+```csharp
+        public class EnemyTriggerImplementor : MonoBehaviour, IImplementor, IEnemyTriggerComponent, IEnemyTargetComponent
         {
             public event Action<int, int, bool> entityInRange;
 
@@ -392,7 +394,7 @@ Before to build our entity, let's define the last concept in Svelto.ECS that is 
 
             bool    _targetInRange;
         }
-
+```
 *Remember the granularity of your EntityViews, entity components and implementors is completely discretional and up to you. More granular they are, more the chance are to be reusable.*
 
 ###  
@@ -408,8 +410,8 @@ The **IEntityFactory** comes with several look alike functions. For the purposes
 ###  
 
 ### EnemySpawner Code
-
-        IEnumerator IntervaledTick()
+```csharp
+            IEnumerator IntervaledTick()
             {
     //OK this is of fundamental importance: Never create implementors as Monobehaviour just to hold 
     //data. Data should always been retrieved through a service layer regardless the data source.
@@ -476,7 +478,7 @@ The **IEntityFactory** comes with several look alike functions. For the purposes
                     }
                 }
             }
-
+```
 Don't forget to read all the comments in the example, they help to clarify even more the Svelto.ECS concepts. Due to the simplicity of the example, I am actually not using the **BuildEntityInGroup<T>** which is instead commonly used in more sophisticated products. In Robocraft every engine that handles the logic of the functional cubes handles the logic of ALL the functional cubes of that specific type in game. However often is needed to know to which vehicle the cubes belong to, so using a group per machine would help to split the cubes of the same type per machine, where the machine ID is the group ID. This allows us to implement fancy things like running one Svelto.Tasks task per machine inside the same engine, which could even run in parallel using multi-threading.
 
 This piece of code highlight one crucial issue, which I may talk more about in the next articles...from the comment (in case you haven't read it):
