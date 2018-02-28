@@ -107,35 +107,6 @@ So far we introduced the concept of Engine and an abstracted definition of Entit
 
 <span style="text-decoration: underline;">I suggested to start working on the Engine first, thus we are on the right side of this scheme. Every Engine comes with its own set of EntityViews</span>. An Engine can reuse namespace compatible EntityViews, but it's more common for an Engine to define its entity views. The Engine doesn't care if a *Player Entity* definition actually exists, it dictates the fact that it needs a **PlayerEntityView** to work. *<span style="text-decoration: underline;">The writing of the code is driven by the Engine needs</span>* <span style="text-decoration: underline;">, you shouldn't create the entity and its field before to know how to use those fields</span>. In a more complex scenario, the name of the EntityView could have been even more specific. For example, if we had to write complex engines to handle the logic of the player and the rendering of the graphic of the player (or the animation and so on) we could have had a **PlayerPhysicEngine** with a **PlayerPhysicEntityView**, then a **PlayerGraphicEngine** with a **PlayerGraphicEntityView** or even a **PlayerAnimationEngine** with a **PlayerAnimationEntityView**. Even more specific names could be used, like **PlayerPhysicMovementEngine** or **PlayerPhysicJumpEngine** (and so on).
 
-***EntityViews are classes that hold only Entity Components***. **Entity Components in Svelto.ECS are always interfaces** that must be implemented, but the Engine and EntityView doesn't need to know the implementation. For this reason, without even implementing the component yet, I can just start to type the logic in the engine like if it was in place:
-
-[![](http://www.sebaslab.com/wp-content/uploads/2018/02/Capture-1.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/Capture-1.png) Even if PlayerEntityView is still an empty class, I start to use the fields I need. Since an EntityView can hold only components, the field must be a component interface.
-
-Hoping you use an IDE that supports refactoring, the IDE will immediately warn you that the field you are trying to access actually doesn't exist. This is where the refactoring tools can help you speeding up the writing of the code. For example, using Jetbrains rider (but it's the same with Visual Studio) you can create the field automatically like this:
-
-[![](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2.png)
-
-this would add the component field in the EntityView like:
-
-[![](http://www.sebaslab.com/wp-content/uploads/2018/02/Capture4.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/Capture4.png)
-
-since the **IPlayerInputComponent** interface doesn't exist yet, I name it and use on the spot. Then I use again the refactoring tool:
-
-[![](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-1.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-1.png)
-
-this will create an empty interface, so that now the code would look like:
-[![](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-2.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-2.png) the inputComponent field now exists, but it's empty so the input field is not defined yet, but I know I need it.
-
-Yes that's right, I would use again the refactoring tool:
-
-[![](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-3.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-3.png)
-
-so that the **IPlayerInputComponent** interface will be filled with the right properties. As long as I don't run the code, I can build it without needing to implement the Entity Component **IPlayerInputComponent** interface yet. Honestly, once you get in this flow, you will notice how fast can be coding with Svelto.ECS using the IDE refactoring tools.
-
-EntityViews also help to keep the code modular. If engines would be able to access to all the entity components, you wouldn't be pushed to think what the engine actually really needs to do. You could fall into the trap to add several responsibilities inside the same engine as you can easily access all the properties, even if they are not closely related to that engine behaviour.
-
-###  
-
 ### Components
 
 We understood that engines model behaviours for a set of entities data and we understood that engines do not use entities directly, but use the entity components through entity views. We understood that an EntityView is a class that can hold ONLY public entity components. I also hinted that entity components are always interfaces, so let's give a better definition now:
