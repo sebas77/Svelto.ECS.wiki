@@ -54,7 +54,8 @@ the simplest way to see the fundamental features of Svelto.ECS is to download th
                     Update().Run();
                 }
 
-                //what an engine loop could look like
+                //what an engine loop could look like, an engine is meant
+                //to handle N entities where N can also be 0 and 1.
                 IEnumerator Update()
                 {
                     Console.Log("Task Waiting");
@@ -84,6 +85,8 @@ the simplest way to see the fundamental features of Svelto.ECS is to download th
                     counter += 1;
                 }
             }```
+
+Unluckily there is no short way to understand the theory behind this code that could look simple, but confusing at the same time. So the only way to proceed is to spend some time reading the "wall of text" and trying out the examples provided.
 
 ## Introduction
 
