@@ -4,6 +4,87 @@ Svelto.ECS is the result of years of research and application of the SOLID princ
 
 This wiki is by no means a substitute of the many articles written on the http://www.sebaslab.com/ blog, but it complements them. Anyone who has a good understanding of svelto is free to contribute to it.
 
+## At Glance
+
+the simplest way to see the fundamental features of Svelto.ECS is to download the [Vanilla Example](https://github.com/sebas77/Svelto.ECS.Examples.Vanilla). So if you want to have just a quick look to see how simple is to use it, I can give it to you now:
+
+```csharp       
+        
+        //setup framework
+        void ApplicationCompositionRoot()
+        {
+            var simpleSubmissionEntityViewScheduler = new SimpleSubmissionEntityViewScheduler();
+            _enginesRoot = new EnginesRoot(simpleSubmissionEntityViewScheduler);
+
+            var entityFactory   = _enginesRoot.GenerateEntityFactory();
+            var entityFunctions = _enginesRoot.GenerateEntityFunctions();
+
+            _enginesRoot.AddEngine(new BehaviourForSimpleEntityEngine(entityFunctions));
+
+            entityFactory.BuildEntity<SimpleEntityDescriptor>(1, new[] {new SimpleImplementor()});`
+        }
+
+        //define entity
+            class SimpleEntityDescriptor : GenericEntityDescriptor<BehaviourEntityViewForSimpleEntity>
+            {
+            }
+
+            public class BehaviourEntityViewForSimpleEntity : EntityView
+            {
+                public ISimpleComponent simpleComponent;
+            }
+
+            public interface ISimpleComponent
+            {
+                 public int counter {get; set;}
+            }
+
+            class SimpleImplementor : ISimpleComponent
+            {
+                public int counter { get; set; }
+            }
+
+            //define engine (system) as entity behaviour
+            public class BehaviourForSimpleEntityAsStructEngine : IQueryingEntityViewEngine
+            {
+                public IEntityViewsDB entityViewsDB { private get; set; }
+
+                public void Ready()
+                {
+                    Update().Run();
+                }
+
+                //what an engine loop could look like
+                IEnumerator Update()
+                {
+                    Console.Log("Task Waiting");
+
+                    while (true)
+                    {
+                        var entityViews =
+                            entityViewsDB
+                               .QueryGroupedEntityViews<BehaviourEntityViewForSimpleEntity>(0);
+
+                        if (entityViews.Length> 0)
+                        {
+                            for (var i = 0; i < entityViews.Length; i++)
+                                AddOne(entityViews[i].counter);
+
+                            Console.Log("Task Done");
+
+                            yield break;
+                        }
+
+                        yield return null;
+                    }
+                }
+
+                static void AddOne(int counter)
+                {
+                    counter += 1;
+                }
+            }```
+
 ## Introduction
 
 Lately I have been discussing **Svelto.ECS** extensively with several, more or less experienced, programmers. I gathered a lot of feedback and took a lot of notes that I will be using as starting point for my next articles where I will talk more about the theory and good practices. Just to give a little spoiler, I realized that the biggest obstacle that new coders face when starting using **Svelto.ECS is the shift of programming paradigm**. It's astonishing how much I have to write to explain the novel concepts introduced by Svelto.ECS compared to the small amount of code written to develop the framework. In fact, while the framework itself is very simple (and lightweight), learning how to move from the class inheritance heavy object oriented design or even the naive Unity components based design, to the "new" modular and decoupled design that Svelto.ECS forces to use, is what usually discourages people from adopting the framework.
