@@ -1,5 +1,5 @@
 ## Welcome to the Svelto.ECS wiki! 
-### Please feel free to modify this if you can add more value!
+### Please feel free to modify this wiki if you can add more value!
 
 Svelto.ECS is the result of years of research and application of the SOLID principles in game developing with Unity. It's one of the many implementations of the ECS pattern available for c# with many and novel unique features, introduced to solve the intrinsic issues derived by the pattern itself.
 
