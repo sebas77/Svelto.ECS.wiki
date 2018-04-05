@@ -31,4 +31,4 @@ namespace Simulation.Hardware.Modules
             : base((_nodesToBuild))
         { }
     }
-} `
+}```
