@@ -2,7 +2,8 @@ _how can I create an EntityDescriptor with more than 6 EntityViews?_
 
 it's simple. GenericEntityDescriptor and MixedEntityDescriptor are just shortcuts, you can do this instead:
 
-`namespace Simulation.Hardware.Modules
+```csharp 
+namespace Simulation.Hardware.Modules
 {
     sealed class ShieldModuleEntityDescriptor : EntityDescriptor
     {
