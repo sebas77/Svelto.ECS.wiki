@@ -17,7 +17,9 @@ since the **IPlayerInputComponent** interface doesn't exist yet, I name it and u
 [![](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-1.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-1.png)
 
 this will create an empty interface, so that now the code would look like:
-[![](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-2.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-2.png) the inputComponent field now exists, but it's empty so the input field is not defined yet, but I know I need it.
+[![](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-2.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/capture2-2.png) 
+
+the inputComponent field now exists, but it's empty so the input field is not defined yet, but I know I need it.
 
 Yes that's right, I would use again the refactoring tool:
 
