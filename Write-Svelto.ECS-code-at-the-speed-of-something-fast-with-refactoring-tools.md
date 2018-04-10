@@ -1,6 +1,7 @@
 ***EntityViews are classes that hold only Entity Components***. **Entity Components in Svelto.ECS are always interfaces** that must be implemented, but the Engine and EntityView doesn't need to know the implementation. For this reason, without even implementing the component yet, I can just start to type the logic in the engine like if it were declared:
 
 [![](http://www.sebaslab.com/wp-content/uploads/2018/02/Capture-1.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/Capture-1.png) 
+
 Even if PlayerEntityView is still an empty class, I start to use the fields I need. Since an EntityView can hold only components, the field must be a component interface.
 
 Hoping you use an IDE that supports refactoring, the IDE will immediately warn you that the field you are trying to access actually doesn't exist. This is where the refactoring tools can help you speeding up the writing of the code. For example, using Jetbrains rider (but it's the same with Visual Studio) you can create the field automatically like this:
