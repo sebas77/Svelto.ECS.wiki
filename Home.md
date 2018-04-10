@@ -22,7 +22,7 @@ the simplest way to see the fundamental features of Svelto.ECS is to download th
 
             _enginesRoot.AddEngine(new BehaviourForSimpleEntityEngine(entityFunctions));
 
-            entityFactory.BuildEntity<SimpleEntityDescriptor>(1, new[] {new SimpleImplementor()});`
+            entityFactory.BuildEntity<SimpleEntityDescriptor>(new EGID(1), new[] {new SimpleImplementor()});`
         }
 
         //define entity
