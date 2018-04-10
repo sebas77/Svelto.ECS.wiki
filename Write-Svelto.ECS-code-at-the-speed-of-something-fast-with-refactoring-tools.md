@@ -27,4 +27,3 @@ Yes that's right, I would use again the refactoring tool:
 
 so that the **IPlayerInputComponent** interface will be filled with the right properties. As long as I don't run the code, I can build it without needing to implement the Entity Component **IPlayerInputComponent** interface yet. Honestly, once you get in this flow, you will notice how fast can be coding with Svelto.ECS using the IDE refactoring tools.
 
-EntityViews also help to keep the code modular. If engines would be able to access to all the entity components, you wouldn't be pushed to think what the engine actually really needs to do. You could fall into the trap to add several responsibilities inside the same engine as you can easily access all the properties, even if they are not closely related to that engine behaviour.
