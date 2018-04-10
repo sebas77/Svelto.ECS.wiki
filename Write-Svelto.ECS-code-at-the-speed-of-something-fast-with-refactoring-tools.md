@@ -1,4 +1,4 @@
-***EntityViews are classes that hold only Entity Components***. **Entity Components in Svelto.ECS are always interfaces** that must be implemented, but the Engine and EntityView doesn't need to know the implementation. For this reason, without even implementing the component yet, I can just start to type the logic in the engine like if it was in place:
+***EntityViews are classes that hold only Entity Components***. **Entity Components in Svelto.ECS are always interfaces** that must be implemented, but the Engine and EntityView doesn't need to know the implementation. For this reason, without even implementing the component yet, I can just start to type the logic in the engine like if it were declared:
 
 [![](http://www.sebaslab.com/wp-content/uploads/2018/02/Capture-1.png)](http://www.sebaslab.com/wp-content/uploads/2018/02/Capture-1.png) Even if PlayerEntityView is still an empty class, I start to use the fields I need. Since an EntityView can hold only components, the field must be a component interface.
 
