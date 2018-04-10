@@ -33,3 +33,7 @@ namespace Simulation.Hardware.Modules
     }
 }
 ```
+
+_Q. Should I create datastructures to hold entity IDs?_
+
+A. with the current ECS design, no, you shouldn't. If I change my mind, I will let the BuildEntity return the entity ID, but as the things stand right now, letting the user handle entities with external datastructures is very dangerous. All the game play related problems should be solved through groups. This doesn't mean you cannot ever create your own data structures, but I see them to be used inside special libraries for special purposes, like path finding or space subdivision, but not for handling game play problems. Still you can't hold EGID as they are structs and their value can change un run time!
