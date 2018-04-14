@@ -68,4 +68,4 @@ Svelto ECS interacts with the underlying platform (which may be Unity) through t
         bool    _targetInRange;
     }
 ```
-
+the result is then stored and retrieved through the designated entity component interface.
