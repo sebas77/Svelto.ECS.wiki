@@ -42,3 +42,30 @@ _Q. why do I need to identify an entity before to build it, why can't I just see
 
 If you can globally access data without any design constraints, you are not writing anymore ECS code, you are writing C code with global data access. The difference is huge and the result would be pretty bad. You would start to write engines without any purpose, just to apply logic to random data. You must always see engines as defining a specific entity behaviour and thus the entity must be really clear in your mind.
 
+_Q. Can I write testable engines with Svelto ECS?_
+
+It is certainly possible to write testable engines with Svelto ECS and I actually all the engines in the Survival Example do not use any Unity dependency, therefore they can be tested mocking the injected dependencies were used.
+
+_Q. How does Svelto ECS interact with Unity?_
+
+Svelto ECS interacts with the underlying platform (which may be Unity) through the implementors. Implementors allow to abstract the Engines code from the platform code. For example, if you need to know when a collider enters in a trigger area using the classic unity way, you can do something like:
+
+```csharp
+    public class EnemyTriggerImplementor : MonoBehaviour, IImplementor, IEnemyTriggerComponent
+    {
+        public EnemyCollisionData entityInRange { get; private set; }
+
+        void OnTriggerEnter(Collider other)
+        {
+            entityInRange = new EnemyCollisionData(new EGID(other.gameObject.GetInstanceID()), true);
+        }
+
+        void OnTriggerExit(Collider other)
+        {
+            entityInRange = new EnemyCollisionData(new EGID(other.gameObject.GetInstanceID()), false);
+        }
+
+        bool    _targetInRange;
+    }
+```
+
