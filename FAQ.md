@@ -69,3 +69,11 @@ Svelto ECS interacts with the underlying platform (which may be Unity) through t
     }
 ```
 the result is then stored and retrieved through the designated entity component interface.
+
+_Q. Can I write cache friendly code with Svelto ECS?_
+
+Of course you can, when you define an Entity Descriptor, you define the EntityViews that are generated once an Entity is built. EntityViews are objects, therefore aren't stored in a cache friendly fashion, however entity descriptor can generate EntityStructs too. Engines can therefore handle the data of the same entity either through objector and structs. when structs are used, they are stored contiguously in memory so that cache friendly code can be written. Entity Structs come with a lot of limitation and the code must be designed with entity structs in mind to be efficient. However most of the time cache friendly code is not really necessary, so the user can decide when it actually helps writing cache friendly code.
+
+_Q. Can I write multi-threaded code with Svelto ECS?_
+
+thanks to the encapsulated nature of well designed ECS engines, writing their loops on multiple threads is quite simple using Svelto.Tasks. 
