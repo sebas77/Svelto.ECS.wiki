@@ -77,3 +77,36 @@ Of course you can, when you define an Entity Descriptor, you define the EntityVi
 _Q. Can I write multi-threaded code with Svelto ECS?_
 
 thanks to the encapsulated nature of well designed ECS engines, writing their loops on multiple threads is quite simple using Svelto.Tasks. 
+
+_Q. How can I build entities from gameobjects already present in the scene?_
+
+The option is available, but not advices to use, as it's always better to create entities explicitly. In the Survival Example you can find this code:
+
+```csharp
+void BuildEntitiesFromScene(UnityContext contextHolder)
+        {
+            //An EntityDescriptorHolder is a special Svelto.ECS class created to exploit
+            //GameObjects to dynamically retrieve the Entity information attached to it.
+            //Basically a GameObject can be used to hold all the information needed to create
+            //an Entity and later queries to build the entitity itself.
+            //This allow to trigger a sort of polyformic code that can be re-used to 
+            //create several type of entities.
+            
+            IEntityDescriptorHolder[] entities = contextHolder.GetComponentsInChildren<IEntityDescriptorHolder>();
+            
+            //However this common pattern in Svelto.ECS application exists to automatically
+            //create entities from gameobjects already presented in the scene.
+            //I still suggest to avoid this method though and create entities always
+            //manually. Basically EntityDescriptorHolder should be avoided
+            //whenver not strictly necessary.
+
+            for (int i = 0; i < entities.Length; i++)
+            {
+                var entityDescriptorHolder = entities[i];
+                var entityDescriptor = entityDescriptorHolder.RetrieveDescriptor();
+                _entityFactory.BuildEntity
+                (((MonoBehaviour) entityDescriptorHolder).gameObject.GetInstanceID(),
+                    entityDescriptor,
+                    (entityDescriptorHolder as MonoBehaviour).GetComponentsInChildren<IImplementor>());
+            }
+        }```
