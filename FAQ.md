@@ -109,4 +109,5 @@ void BuildEntitiesFromScene(UnityContext contextHolder)
                     entityDescriptor,
                     (entityDescriptorHolder as MonoBehaviour).GetComponentsInChildren<IImplementor>());
             }
-        }```
+        }
+```
