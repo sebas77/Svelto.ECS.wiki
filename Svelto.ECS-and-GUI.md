@@ -24,3 +24,4 @@ in Svelto.ECS this how you can map the single entities:
 * The engines are your ModelView (presenter), they hold the logic of the GUI
 * DispatchOnSet and DispatchOnChange is used as databinding. Either the view or the presenter can change the same data through the entity component. I.E.: when the engine (presenter) changes the data of the component (model), the implementor (view) that is listening to the dispatch on set, can change the text in the label.
 * if you have a Service Layer, the engines can trigger service request to load data from external data sources. The service request return the data through a DTO (Data Transfer Object), which is used to initialize or set the values of entity components (models).
+* of course view state, view serialization and view hierarchy is up to you to manage at this moment.
