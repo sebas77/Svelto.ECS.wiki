@@ -226,28 +226,28 @@ IEnumerator IntervaledTick()
 
                 if (spawnData.timeLeft <= 0.0f)
                 {
-					//Ищем случайный индекс между нулем и количеством точек для спавна
+		    //Ищем случайный индекс между нулем и количеством точек для спавна
                     int spawnPointIndex = Random.Range(0, spawnData.spawnPoints.Length);
 
-					//Создаем экземпляр префаба врага в случайно выбранной точке.
+		    //Создаем экземпляр префаба врага в случайно выбранной точке.
                     var go = _gameobjectFactory.Build(spawnData.enemyPrefab);
 								
-					//Здесь я поленился и извлек данные напрямую из MonoBehaviour.
-					//Я не создаю имплементор для этой цели.
+		    //Здесь я поленился и извлек данные напрямую из MonoBehaviour.
+		    //Я не создаю имплементор для этой цели.
                     var data = go.GetComponent<EnemyAttackDataHolder>();
 
-					//Здесь мы используем смесь из MonoBehaviour имплеметоров и
-					//нормальных имплементоров:
+		    //Здесь мы используем смесь из MonoBehaviour имплеметоров и
+		    //нормальных имплементоров:
                     List<IImplementor> implementors = new List<IImplementor>();
                     go.GetComponentsInChildren(implementors);
                     implementors.Add(new EnemyAttackImplementor(data.timeBetweenAttacks, data.attackDamage));
 								
-					//В этом примере каждый вид врага генерирует одинаковый список EntityViews, 
-					//поэтому я всегда использую одинаковый EntityDescriptor. 
-					//Однако, если разные враги должны создавать разные EntityView 
-				    //для разных движков, это был бы хороший пример, где EntityDescriptorHolder 
-					//мог бы использоваться для использования своего рода полиморфизма, 
-					//который описывается в моих статьях.
+		    //В этом примере каждый вид врага генерирует одинаковый список EntityViews, 
+		    //поэтому я всегда использую одинаковый EntityDescriptor. 
+		    //Однако, если разные враги должны создавать разные EntityView 
+		    //для разных движков, это был бы хороший пример, где EntityDescriptorHolder 
+		    //мог бы использоваться для использования своего рода полиморфизма, 
+		    //который описывается в моих статьях.
                     _entityFactory.BuildEntity<EnemyEntityDescriptor>(
                     go.GetInstanceID(), implementors.ToArray());
 
