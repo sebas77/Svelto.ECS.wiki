@@ -4,3 +4,4 @@ AbstractBehaviourEngine -> AbstractEntityView. Abstract engines can use only abs
 
 SpecializedBehaviourEngine -> SpecializedEntityView, AbstractEntityView. Specialized engines can use Specialized entity views AND abstracted entity views. A specialized engine can add the behaviour for specific entities to react or modify the health in a specialized way while still using the abstract health entity struct
 
+the [Liskov Principle](https://en.wikipedia.org/wiki/Liskov_substitution_principle) is applied in ECS through data abstraction and not class abstraction. An abstracted Engine must be able to see a specialized Entity through an abstracted EntityView or EntityStruct without needing to access to specialize entity data. A specialized engine must be able to use either the specialized data and abstracted one. Instead to achieve this with inheritance, it's achieved adding EntityViews or EntityStructs.
