@@ -1,4 +1,4 @@
-The EntityView is a very unique feature of Svelto which allows you to write modular and abstracted code, but the reasoning behind their use is [[fundamentally different than the use of EntityStructs|How to design an Engine]].
+The EntityView is a very unique feature of Svelto which allows you to write modular and abstracted code, but [[the reasoning behind their use|How to design an Engine]] is fundamentally different than the use of EntityStructs.
 
 EntityView(Struct)s are how Engines see Entities and different Entity Views can re-interpret the same data through the use of implementors. EntityStruct are instead just pure data that cannot be re intepreted according the engine and must be used as it is. The engine will forget the concept of entity and just handle data. This is why EntityStruct are dangerous under the code design point of view. The risk is to design procedural code (as opposite of OO code) with global accessible data.
 
