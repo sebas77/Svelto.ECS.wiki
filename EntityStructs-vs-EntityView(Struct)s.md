@@ -2,7 +2,7 @@ With Svelto, when a new engine is designed, you must always ask yourself what en
 Engines are entities behaviors. It's a behavior applied on a system of entities. After this first step you must always create a new entityview for each engine. If you are using an existing entityview you are doing it wrong.
 Entityviews can be reused only if the engines are part of the same context and level of abstraction.
 
-remember that in Svelto is very important to abstract behaviors. 
+[[behaviour abstraction|remember that in Svelto is very important to abstract behaviors.]]
 
 AbstractBehaviourEngine -> AbstractEntityView shared by many entities
 SpecializedBehaviourEngine -> SpecializedEntityView probably on one or very few entities type
