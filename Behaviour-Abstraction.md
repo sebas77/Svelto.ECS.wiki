@@ -1,6 +1,6 @@
 With ECS in general behaviours are specialized through the specialization of entity data. In order to write modular engines, it's necessary to identify the abstract behaviours from the specialized ones. Several different entity types could generate abstract entity views or entity struct, while fewer specialized entities can add on top specialized entity views and entity structs.
 
-**AbstractBehaviourEngine **-> **AbstractEntityView**. Abstract engines can use only abstract entity views and entity structs, like a healthengine would use health entity structs of all the entities that have health
+**AbstractBehaviourEngine** -> **AbstractEntityView**. Abstract engines can use only abstract entity views and entity structs, like a healthengine would use health entity structs of all the entities that have health
 
 **SpecializedBehaviourEngine** -> **SpecializedEntityView**, **AbstractEntityView**. Specialized engines can use Specialized entity views AND abstracted entity views. A specialized engine can add the behaviour for specific entities to react or modify the health in a specialized way while still using the abstract health entity structs
 
