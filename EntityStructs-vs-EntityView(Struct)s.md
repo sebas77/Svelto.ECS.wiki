@@ -4,14 +4,11 @@ Entityviews can be reused only if the engines are part of the same context and l
 
 [[remember that in Svelto is very important to abstract behaviors. | behaviour abstraction]]
 
-AbstractBehaviourEngine -> AbstractEntityView shared by many entities
-SpecializedBehaviourEngine -> SpecializedEntityView probably on one or very few entities type
-
 EntityViews is a very unique feature of Svelto and allows you to write modular and abstracted code, but they will clash with the new EntitStructs.
 
-EntityViews are how Engines see Entities. EntityStruct are just pure data. The engine will forget the concept of entity and just handle data. This is why EntityStruct are really dangerous under the code design point of view.
+EntityViews are how Engines see Entities and different Entity Views can re-interpret the same data through the use of implementors. EntityStruct are instead just pure data that cannot be re intepreted according the engine and must be used as it is. The engine will forget the concept of entity and just handle data. This is why EntityStruct are dangerous under the code design point of view. The risk is to design procedural code (as opposite of OO code) with global accessible data.
 
-However EntityStruct allow cache friendly code and 0 allocation code, so if performance is critical, EntiyStructs are desirable. More about it in my latest article:
+However EntityStructs allow cache friendly code and 0 allocation code, so if performance is critical, EntityStructs are desirable. More about it in my latest article:
 
 http://www.sebaslab.com/svelto-ecs-2-5-and-allocation-0-code/
 
