@@ -4,4 +4,4 @@ Entityviews can be reused only if the engines are part of the same context and l
 
 [[remember that in Svelto is very important to abstract behaviors. | behaviour abstraction]]
 
-The right way to design an Engine is to think about it as a Behaviour of a set of entities. The trick is to give to the Engine the right name, to be sure it's doing the right thing. Always keep in mind the Entity and it's behaviour, so that you can name an Engine like **[EntityName][BehaviourName]Engine**. _BreakableEntitiesSwappingGUICellEngine_ is an Engine the define the behaviour that allows Breakable Entities to swap GUI cells. 
+The right way to design an Engine is to think about it as a Behaviour of a set of entities. The trick is to give to the Engine the right name to be sure it's doing the right thing. Always keep in mind the Entity and it's behaviour, so that you can name an Engine like **[EntityName][BehaviourName]Engine**. _BreakableEntitiesSwappingGUICellEngine_ is an Engine the define the behaviour that allows Breakable Entities to swap GUI cells. 
