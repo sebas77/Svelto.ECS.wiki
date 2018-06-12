@@ -104,5 +104,5 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Write Svelto.ECS code at the speed of something fast with refactoring tools]]
 ## [[Svelto.ECS and Unity]]
 ## [[Svelto.ECS and GUI]]
-## [[EntityStructs]]
+## [[EntityStructs vs EntityView(Struct)s]]
 ## [[FAQ]] (Tips & Tricks)
