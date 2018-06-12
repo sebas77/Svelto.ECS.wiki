@@ -101,6 +101,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Composition Root]]
 ## [[Svelto.ECS concepts]]
 ## [[EntityStructs vs EntityView(Struct)s]]
+## [[How to design an Engine]]
 ## [[Communication in Svelto.ECS]]
 ## [[Write Svelto.ECS code at the speed of something fast with refactoring tools]]
 ## [[Svelto.ECS and Unity]]
