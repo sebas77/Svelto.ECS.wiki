@@ -34,5 +34,13 @@ This applies to the newest Svelto 2.5 version. It's a collection of tips, may no
 
 * MultiEntityViewsEngine and SingleEntityViewsEngine are left for back compatibility, however MultiEntitiesEngine and SingleEntityEngine must be used normally. The main difference is that the latter can manage structs.
 
+* EntityStruct must hold only value and primitive types, they don't need implementors nor component interfaces
+
+* EntityViewStructs must hold only component interfaces
+
+* component interfaces must hold only getters and setters to value types (this includes DispatchOnSet and DispatchOnChange)
+
+
+
 
 
