@@ -44,7 +44,7 @@ This applies to the newest Svelto 2.5 version. It's a collection of tips, may no
 
 * component interfaces must hold only getters and setters to value types (this includes DispatchOnSet and DispatchOnChange).
 
-
+* EGID are simple to use, if you have the entity ID and the group ID you can always create an EGID through new EGID(id, groupId)
 
 
 
