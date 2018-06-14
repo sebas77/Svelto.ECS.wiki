@@ -8,5 +8,15 @@ This applies to the newest Svelto 2.5 version. It's a collection of tips, may no
 
 * Engines Root cannot be used as IEntityFactory or IEntityFunctions directly, those must always be generated through the EnginesRoot GenerateEntityFactory() and GenerateEntityFunctions() methods.
 
+* EntityDescriptors don't need to be instantiated anymore, it's used as generic parameter in the BuildEntityFunction. _entityFactory.BuildEntity<PlayerEntityDescriptor>(player.GetInstanceID(), player.GetComponents<IImplementor>());
 
+* GenericEntityDescriptor cannot be used directly, it's an abstract class
+
+* GenericEntityDescriptor can generate EntityViews, EntityViewStructs and EntityStructs
+
+* Since Svelto 2.5, EntityViews are sort of deprecated. They may have a reason to exist, but their use should be very limited and replaced by EntityViewStructs. 
+
+* The reason to use EntityViewStructs over EntityStructs is purely design related. EntityViewStructs are still fundamental to wrap implementors that act as a bridge between the platform and the engines. EntityViewStructs may still be beneficial to help write modular code. However once the good design practices are well understood, switching to very modular entity structs can yield various benefits.
+
+* 
 
