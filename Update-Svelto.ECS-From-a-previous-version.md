@@ -22,6 +22,8 @@ This applies to the newest Svelto 2.5 version. It's a collection of tips, may no
 
 * Since Svelto 2.5, EntityViews are sort of deprecated. They may have a reason to exist, but their use should be very limited and replaced by EntityViewStructs. 
 
+* By using EntityViewStructs you won't be able to hold a reference of the EntityView in any way.
+
 * The reason to use EntityViewStructs over EntityStructs is purely design related. EntityViewStructs are still fundamental to wrap implementors that act as a bridge between the platform and the engines. EntityViewStructs may still be beneficial to help write modular code. However once the good design practices are well understood, switching to very modular entity structs can yield various benefits.
 
 * When the EntityDescriptor cannot be determined at compile time, it's possible to use the concept of EntityDescriptorInfo. It's usually linked to the use of GenericEntityDescriptorHolder (Unity only). Allows to enable Entity Polymorphic code, which means that the same code to create entities can be used for several entity types.
@@ -34,11 +36,13 @@ This applies to the newest Svelto 2.5 version. It's a collection of tips, may no
 
 * MultiEntityViewsEngine and SingleEntityViewsEngine are left for back compatibility, however MultiEntitiesEngine and SingleEntityEngine must be used normally. The main difference is that the latter can manage structs.
 
-* EntityStruct must hold only value and primitive types, they don't need implementors nor component interfaces
+* By no means MultiEntitiesEngine or SingleEntityEngine are meant to "sign" the engine. Actually they must be used as less as possible.
 
-* EntityViewStructs must hold only component interfaces
+* EntityStruct must hold only value and primitive types, they don't need implementors nor component interfaces.
 
-* component interfaces must hold only getters and setters to value types (this includes DispatchOnSet and DispatchOnChange)
+* EntityViewStructs must hold only component interfaces.
+
+* component interfaces must hold only getters and setters to value types (this includes DispatchOnSet and DispatchOnChange).
 
 
 
