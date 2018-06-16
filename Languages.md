@@ -1,1 +1,1 @@
-Russian [this is a test]
+[[Russian / Русский|Russian]] [this is a test]
