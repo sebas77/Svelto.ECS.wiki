@@ -2,4 +2,4 @@ The first step to take when designing a new engine is to ask what entities the e
 
 [[With Svelto is very important to abstract engine behaviors. | behaviour abstraction]]
 
-The right way to design an Engine is to think about it as a behaviour of a set of entities. The trick is to give to the Engine the right name to be sure it's doing the right thing. Always keep in mind the Entity and it's behaviour, so that you can name an Engine like **[EntityName][BehaviourName]Engine**. _BreakableEntitiesSwappingGUICellEngine_ is an Engine the defines the behaviour that allows Breakable Entities to change GUI cell. 
+The right way to design an Engine is to think about it as a behaviour of a set of entities. The trick is to give to the Engine the right name to be sure it's doing the right thing. Always keep in mind the Entity and its behaviour, so that you can name an Engine like **[EntityName][BehaviourName]Engine**. _BreakableEntitiesSwappingGUICellEngine_ is an Engine the defines the behaviour that allows Breakable Entities to change GUI cell. 
