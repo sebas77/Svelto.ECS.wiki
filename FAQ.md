@@ -1,42 +1,13 @@
-_Q. how can I create an EntityDescriptor with more than 6 EntityViews?_
 
-A. it's simple. GenericEntityDescriptor and MixedEntityDescriptor are just shortcuts, you can do this instead:
 
-```csharp 
-namespace Simulation.Hardware.Modules
-{
-    sealed class ShieldModuleEntityDescriptor : EntityDescriptor
-    {
-        static readonly IEntityViewBuilder[] _nodesToBuild;
 
-        static ShieldModuleEntityDescriptor()
-        {
-            _nodesToBuild = new IEntityViewBuilder[]
-            {
-                
-                new EntityViewBuilder<ModuleSelectionNode>(),
-                new EntityViewBuilder<ModuleActivationNode>(),
-                new EntityViewBuilder<ShieldModuleActivationNode>(),
-                new EntityViewBuilder<ModuleGUINode>(),
-                new EntityViewBuilder<LoadModuleStatsNode>(),
-                new EntityViewBuilder<HardwareHealthStatusNode>(),
-                new EntityViewBuilder<ModuleReadyEffectNode>(),
-                new EntityViewBuilder<ModulePowerConsumptionNode>(),
-                new EntityViewBuilder<ModuleCooldownNode>(),
-                new EntityViewBuilder<AchievementModuleActivationNode>()
-            };
-        }
+_Q. Is Svelto.ECS good for small projects and prototypes?
 
-        public ShieldModuleEntityDescriptor()
-            : base((_nodesToBuild))
-        { }
-    }
-}
-```
+A. We currently build our prototypes with Svelto.ECS too. While admittedly there is a bit of boiler plate around the concepts of EntityViewStruct and Implementors, once understood how to use the refactoring tools provided by the coding IDE (Visual Studio, JetBrains Rider), writing code with Svelto.ECS is very quick and the overhead minimal compared to the benefits of writing code that helps develop the game instead of hindering it.
 
 _Q. Should I create datastructures to hold entity IDs?_
 
-A. with the current ECS design, no, you shouldn't. If I change my mind, I will let the BuildEntity return the entity ID, but as the things stand right now, letting the user handle entities with external datastructures is very dangerous. All the game play related problems should be solved through groups. This doesn't mean you cannot ever create your own data structures, but I see them to be used inside special libraries for special purposes, like path finding or space subdivision, but not for handling game play problems. Still you can't hold EGID as they are structs and their value can change un run time!
+A. with the current ECS design, no, you shouldn't. As things stand right now, letting the user handle entities with external datastructures is very dangerous. All the game play related problems should be solved through groups. This doesn't mean you cannot ever create your own data structures, but I see them to be used inside special libraries for special purposes, like path finding or space subdivision, but not for handling game play problems. Still you can't hold EGID as they are structs and their value can change un run time!
 
 _Q. why do I need to identify an entity before to build it, why can't I just see entity views as entities?_
 
@@ -110,4 +81,38 @@ void BuildEntitiesFromScene(UnityContext contextHolder)
                     (entityDescriptorHolder as MonoBehaviour).GetComponentsInChildren<IImplementor>());
             }
         }
+```
+_Q. how can I create an EntityDescriptor with more than 6 EntityViews?_
+
+A. it's simple. GenericEntityDescriptor and MixedEntityDescriptor are just shortcuts, you can do this instead:
+
+```csharp 
+namespace Simulation.Hardware.Modules
+{
+    sealed class ShieldModuleEntityDescriptor : EntityDescriptor
+    {
+        static readonly IEntityBuilder[] _entitiesToBuild;
+
+        static ShieldModuleEntityDescriptor()
+        {
+            _entitiesToBuild = new IEntitBuilder[]
+            {
+                new EntityBuilder<ModuleSelectionNode>(),
+                new EntityBuilder<ModuleActivationNode>(),
+                new EntityBuilder<ShieldModuleActivationNode>(),
+                new EntityBuilder<ModuleGUINode>(),
+                new EntityBuilder<LoadModuleStatsNode>(),
+                new EntityBuilder<HardwareHealthStatusNode>(),
+                new EntityBuilder<ModuleReadyEffectNode>(),
+                new EntityBuilder<ModulePowerConsumptionNode>(),
+                new EntityBuilder<ModuleCooldownNode>(),
+                new EntityBuilder<AchievementModuleActivationNode>()
+            };
+        }
+
+        public ShieldModuleEntityDescriptor()
+            : base((_entitiesToBuild))
+        { }
+    }
+}
 ```
