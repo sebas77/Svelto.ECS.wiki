@@ -1,1 +1,1 @@
-[[Russian]]
+[[Russian / Русский|Russian]]
