@@ -10,6 +10,7 @@ Knowing so the unique features of Svelto are:
 * the sequencer
 * being able to query entities per index
 * being able to query entities per group
+* all the power provided by Svelto.Tasks
 
 if you use them wisely, they will be valuable tools to write powerful code, but if abused, could turn your code in spaghetti code again. 
 
