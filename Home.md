@@ -107,5 +107,6 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Svelto.ECS and Unity]]
 ## [[Svelto.ECS and GUI]]
 ## [[SOLID principles applied to ECS]]
-## [[Update Svelto.ECS From a previous version]]
+## [[Unique Svelto ECS features]]
+## [[Update Svelto.ECS from a previous version]]
 ## [[FAQ]] (Tips & Tricks)
