@@ -106,6 +106,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Write Svelto.ECS code at the speed of something fast with refactoring tools]]
 ## [[Svelto.ECS and Unity]]
 ## [[Svelto.ECS and GUI]]
+## [[Svelto.ECS and SOLID principles]]
 ## [[SOLID principles applied to ECS]]
 ## [[Unique Svelto ECS features]]
 ## [[Update Svelto.ECS from a previous version]]
