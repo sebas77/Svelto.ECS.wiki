@@ -4,15 +4,15 @@ As I state clearly on many of my articles, I approached the ECS design under a s
 
 * **Single Responsibility Principle**
 
-* Open/Closed principle
+* **Open/Closed principle**
 
-* Liskov substitution principle
+* **Liskov substitution principle**
 
-* Inversion of Creation Control
+* **Inversion of Creation Control**
 
 This is simple, the Engine code must never use the _new_ keyword explicitly. All the data you need to use must come from the Entities that are built through BuildEntity. If you need to build objects coming from libraries outside Svelto, they should be created through factory injected by constructor to the Engine.
 
-* Inversion of Flow Control
+* **Inversion of Flow Control**
 
-* Dependency Injection
+* **Dependency Injection**
 
