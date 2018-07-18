@@ -1,1 +1,0 @@
-[[Liskov Substitution Principle|https://github.com/sebas77/Svelto.ECS/wiki/Behaviour-Abstraction]]
