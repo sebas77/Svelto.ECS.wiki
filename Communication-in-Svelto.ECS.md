@@ -11,6 +11,10 @@ We previously saw how to let engines communicate through entity components data 
 ### The Sequencer
 
 The Sequencer has been introduced to solve just one specific need that should rarely rise when order of execution of engines must be guaranteed. Usually engines must be highly encapsulated (no public functions, no public states) and totally independent from each other (removing engines should not break the execution of other engines), however seldom it may be necessary to execute the logic encapsulated in some engines in a given order. The Sequencer solve this problem and, through the use of conditions, can actually create more complex paths including branches and loop. Its use must be limited to very specific situations.
+a Sequencer can: 
+* ensure the order of execution through one step only (one step executes in order several engines)
+* ensure the order of execution through several steps. Each engine inside each step has the responsibility to trigger the next step through the use of the Next() function
+* create paths with branches and loop using the Condition parameter.
 
 ### Observer/Observable
 
