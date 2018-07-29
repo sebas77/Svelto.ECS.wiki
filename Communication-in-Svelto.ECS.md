@@ -10,7 +10,7 @@ We previously saw how to let engines communicate through entity components data 
 
 ### The Sequencer
 
-Perfect engines are totally encapsulated and you can write the logic of that engine as a sequence of instructions using Svelto tasks and IEnumerators. However this is not always possible, as some times engines need to signal events to other engines. This is usually performed through entity data, especially using **DispatchOnSet<T>** and **DispatchOnChange<T>**, however like in the case of entities being damaged in the example, a series of independent and uncoupled engines are acting on it. Other times you want the sequence to be authoritative on the order of engines to call, like in the example where I want the death always happening for last. Not only a Sequence is very easy to use in this case, but it’s also very handy! Refactoring the sequence is super simple. <span style="text-decoration: underline;">So use IEnumerator Svelto Tasks for “vertical” engines and sequence for “horizontal” logic between engines.</span>
+The Sequencer has been introduced to solve just one specific need, that should rarely rise when order of execution of engines must be guaranteed. Usually engines must be highly encapsulated (no public functions, no public states) and totally independent from each other (removing engines should not break the execution of other engines), however seldom it may be necessary to execute the logic encapsulated in some engines in a given order. The Sequencer solve this problem and through the use of conditions, can actually create more complex paths including branches and loop. It's use though must be very limited to very specific situations.
 
 ### Observer/Observable
 
