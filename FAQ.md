@@ -1,4 +1,7 @@
+ 
+_Q. I'm getting compile errors when trying to use the latest Svelto.ECS version
 
+A. You need at least both the Svelto.ECS and Svelto.Common packages (those are 2 different repositories!) also the latest version of Svelto.ECS uses new C# language features, and as such you need to enable C# 6 and .NET 4.6 (at least) there is already an article that explains that: [Upgrade to C# 6 and .NET 4.6 with Unity And Svelto.ECS](https://eagergames.wordpress.com/2018/08/19/installing-svelto-ecs-along-with-c7-on-unity/)
 
 
 _Q. Is Svelto.ECS good for small projects and prototypes?
