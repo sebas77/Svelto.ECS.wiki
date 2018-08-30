@@ -3,90 +3,13 @@
 
 Svelto.ECS is the result of years of research and application of the SOLID principles in game developing. It's one of the many implementations of the ECS paradigm available for c# with some novel unique features, introduced to solve the intrinsic issues derived by the use of pattern itself.
 
-This wiki is by no means a substitute of the many articles written on the http://www.sebaslab.com/ blog, but it complements them. **Anyone who has a good understanding of svelto is free to contribute to it.**
+This wiki is by no means a substitute of the many articles written on the http://www.sebaslab.com/ blog, but it complements them. **Anyone who has a good understanding of svelto is free to contribute to it. This Wiki really needs your help**
 
 ## At Glance
 
-the simplest way to see the fundamental features of Svelto.ECS is to download the [Vanilla Example](https://github.com/sebas77/Svelto.ECS.Examples.Vanilla). So if you want to have just a quick look to see how simple is to use it, I can give it to you now:
+the simplest way to check the fundamental features of Svelto.ECS is to download the [Vanilla Example](https://github.com/sebas77/Svelto.ECS.Examples.Vanilla). 
 
-```csharp       
-        
-        //setup framework
-        void ApplicationCompositionRoot()
-        {
-            var simpleSubmissionEntityViewScheduler = new SimpleSubmissionEntityViewScheduler();
-            _enginesRoot = new EnginesRoot(simpleSubmissionEntityViewScheduler);
-
-            var entityFactory   = _enginesRoot.GenerateEntityFactory();
-            var entityFunctions = _enginesRoot.GenerateEntityFunctions();
-
-            _enginesRoot.AddEngine(new BehaviourForSimpleEntityEngine(entityFunctions));
-
-            entityFactory.BuildEntity<SimpleEntityDescriptor>(new EGID(1), new[] {new SimpleImplementor()});`
-        }
-
-        //define entity
-            class SimpleEntityDescriptor : GenericEntityDescriptor<BehaviourEntityViewForSimpleEntity>
-            {
-            }
-
-            public class BehaviourEntityViewForSimpleEntity : EntityView
-            {
-                public ISimpleComponent simpleComponent;
-            }
-
-            public interface ISimpleComponent
-            {
-                 public int counter {get; set;}
-            }
-
-            class SimpleImplementor : ISimpleComponent
-            {
-                public int counter { get; set; }
-            }
-
-            //define engine (system) as entity behaviour
-            public class BehaviourForSimpleEntityAsStructEngine : IQueryingEntityViewEngine
-            {
-                public IEntityViewsDB entityViewsDB { private get; set; }
-
-                public void Ready()
-                {
-                    Update().Run();
-                }
-
-                //what an engine loop could look like, an engine is meant
-                //to handle N entities where N can also be 0 and 1.
-                IEnumerator Update()
-                {
-                    Console.Log("Task Waiting");
-
-                    while (true)
-                    {
-                        var entityViews =
-                            entityViewsDB
-                               .QueryGroupedEntityViews<BehaviourEntityViewForSimpleEntity>(0);
-
-                        if (entityViews.Length> 0)
-                        {
-                            for (var i = 0; i < entityViews.Length; i++)
-                                AddOne(entityViews[i].counter);
-
-                            Console.Log("Task Done");
-
-                            yield break;
-                        }
-
-                        yield return null;
-                    }
-                }
-
-                static void AddOne(int counter)
-                {
-                    counter += 1;
-                }
-            }
-```
+https://github.com/sebas77/Svelto.ECS.Examples.Vanilla/blob/master/Svelto.ECS.Example/src/Svelto-ECS-Simplest-Example-Ever/Example/SimpleContext.cs
 
 Unluckily there is no short way to understand the theory behind this code that could look simple, but confusing at the same time. So the only way to proceed is to spend some time reading the "wall of text" and trying out the examples provided.
 
