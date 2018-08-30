@@ -54,7 +54,7 @@ thanks to the encapsulated nature of well designed ECS engines, writing their lo
 
 _Q. How can I build entities from gameobjects already present in the scene?_
 
-The option is available, but not advices to use, as it's always better to create entities explicitly. In the Survival Example you can find this code:
+The option is available, but not adviced to use, as it's always better to create entities explicitly. In the Survival Example you can find this code:
 
 ```csharp
 void BuildEntitiesFromScene(UnityContext contextHolder)
