@@ -11,7 +11,7 @@ the simplest way to check the fundamental features of Svelto.ECS is to download 
 
 https://github.com/sebas77/Svelto.ECS.Examples.Vanilla/blob/master/Svelto.ECS.Example/src/Svelto-ECS-Simplest-Example-Ever/Example/SimpleContext.cs
 
-Unluckily there is no short way to understand the theory behind this code that could look simple, but confusing at the same time. So the only way to proceed is to spend some time reading the "wall of text" and trying out the examples provided.
+Unluckily there is no short way to understand the theory behind this code that could look simple, but confusing at the same time. So the only way to proceed is to spend some time reading my articles and trying out the examples provided.
 
 ## Introduction
 
