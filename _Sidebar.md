@@ -1,3 +1,3 @@
 # Languages
-[[Russian / Русский|Russian]]
-[[Spanish | Español]]
+*[[Russian / Русский|Russian]]
+*[[Spanish | Español]]
