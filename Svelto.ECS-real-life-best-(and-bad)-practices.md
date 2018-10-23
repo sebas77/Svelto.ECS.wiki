@@ -18,3 +18,10 @@ I want to move away from EntityViewStruct and implementors, but many things are 
 
 the link must be broken. The best way to face this design issue is to make the **EntityViewStruct** and even the _implementor/monobehaviours_ as modular as possible. This would make the **EntityViewStructs** less important as they would loose their original meaning, but this is OK. the **ITransformComponent** shouldn't be repeated inside several **EntityViewStruct**, but should be used only through one **TransfromableEntityView**. The implementor shouldn't be one for all, but one for each component. A **TransformImplementor** will be created for the **ITransformComponent**. Several implementors can then be used on a gameobject.
 At this point we can introduce a **TransformEntityStruct** that holds the relevant data, like position and rotation for example. The whole game would always use the **TransformEntityStruct**, effectively moving away from any Unity dependency and then, just when necessary, a TransformingEntitiesEngine will iterate over all the **TransformEntityStruct** values and copy them to the **TransformableEntityView** transform components, which eventually would update Unity objects.
+
+## Bad practices (don't do it)
+
+* cache entity views locally. EntityStruct cannot be cached anyway
+* design do it all entities. This is not about design abstract and modular entity views, which is a good practice, it's about implementing entities that are NOT game design concept and are used as containers of generic, global data
+* using Engines Add/Remove callback when it's not needed. You must always prefer querying the database anyway.
+
