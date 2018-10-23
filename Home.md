@@ -30,7 +30,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Svelto.ECS and Unity]]
 ## [[Svelto.ECS and GUI]]
 ## [[Svelto.ECS and SOLID principles]]
-## [[Svelto.ECS real life best practices]]
+## [[Svelto.ECS real life best practices]Svelto.ECS real life best (and bad) practices]
 ## [[Unique Svelto ECS features]]
 ## [[Update Svelto.ECS from a previous version]]
 ## [[Example: Create a quest system with Svelto.ECS]]
