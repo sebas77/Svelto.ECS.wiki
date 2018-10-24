@@ -36,5 +36,6 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Groups and ExclusiveGroups]]
 ## [[StaticEntityDescriptor and DynamicEntityDescriptor]]
 ## [[Groups as states]]
+## [[Sequencer]]
 ## [[Example: Create a quest system with Svelto.ECS]]
 ## [[FAQ]] (Tips & Tricks)
