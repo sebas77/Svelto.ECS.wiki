@@ -21,7 +21,8 @@ At this point we can introduce a **TransformEntityStruct** that holds the releva
 
 ## Bad practices (don't do it)
 
-* cache entity views locally. EntityStruct cannot be cached anyway
-* design do it all entities. This is not about design abstract and modular entity views, which is a good practice, it's about implementing entities that are NOT game design concept and are used as containers of generic, global data
+* cache entity views locally. EntityStruct and EntityViewStruct cannot be cached anyway and EntityView as classes are considered deprecated.
+* design do it all entities. This is not about design abstract and modular entity views, which is a good practice, it's about implementing entities that are NOT game design concept and are used as containers of generic, global data. One of the first mistakes that a coder coming from OOP does, is usually creating entity views that are just container of global accessible data. One of the symptom of this behavior is that usually there is just one entity if this type in game. Don't do this, ever!
 * using Engines Add/Remove callback when it's not needed. You must always prefer querying the database anyway.
+* abusing the entity view flexibility using custom data structures. Custom datastructure must never used, unless for very specific algorithms (like space subdivision). your entity view must follow the limit of the EntityStruct, which is returning always primitives and valuetypes of primitives. Never store entity views in your datastructures.
 
