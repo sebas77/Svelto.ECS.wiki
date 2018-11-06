@@ -33,9 +33,9 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Svelto.ECS real life best (and bad) practices]]
 ## [[Unique Svelto ECS features]]
 ## [[Update Svelto.ECS from a previous version]]
-## [[Groups and ExclusiveGroups]]
+## [[How to groups entities through ExclusiveGroups]]
+## [[ExclusiveGroups as states]]
 ## [[StaticEntityDescriptor and DynamicEntityDescriptor]]
-## [[Groups as states]]
 ## [[Sequencer]]
 ## [[Example: Create a quest system with Svelto.ECS]]
 ## [[FAQ]] (Tips & Tricks)
