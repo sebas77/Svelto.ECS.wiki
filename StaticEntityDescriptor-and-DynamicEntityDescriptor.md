@@ -122,3 +122,5 @@ namespace Game.Handhelds
     }
 }
 ```
+There is also a struct version called **DynamicEntityDescriptorInfo** this version is instead used to build new entities, through the BuildEntity() function (version without generics), that can have entity views added dynamically.
+
