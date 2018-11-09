@@ -1,4 +1,4 @@
-The EntityDescriptor class is fundamental in the development of Svelto code as it represent the Entity to build. More specifically, it represent the set of entity views (EntityViewStructs and EntityStructs) to generate and add in the entity database.
+The **IEntityDescriptor** interface is fundamental in the development of Svelto code as it represent the Entity to build. More specifically, it represents the set of entity views (EntityViewStructs and EntityStructs) to generate and add in the entity database.
 
 In theory you are supposed to implement the IEntityDescriptor interface using this pattern:
 
@@ -43,16 +43,16 @@ namespace GameServer.ItemStorage.ServerPlayerInventory
 }
 ```
 
-however most of the times is enough to use the GenericEntityDescriptor:
+however most of the times is enough to use the **GenericEntityDescriptor**:
 
 ```csharp
 class ClientAIAgentEntityDescriptor : GenericEntityDescriptor<ConditionKillClientAgentEntityViewStruct, InterestManagementTargetEntityViewClient>
 	{ }
 ```
 
-EntityDescriptors are explicitly used when BuildEntity<>, RemoveEntity<> and SwapEntity<> functions are used.
+EntityDescriptors are explicitly used when _BuildEntity<>, RemoveEntity<>_ and _SwapEntity<>_ functions are used.
 
-This would force to know the entity to remove and swap inside the engines, meaning that theoretically it's not possible to write generic engines to remove or swap entities. This is not strictly true. The tool to use to write generic engines that can use RemoveEntity and SwapEntity is the DynamicEntityDescriptorInfoRef, it's used like this:
+This would force to know the entity to remove and swap inside the engines, meaning that theoretically it's not possible to write generic engines to remove or swap entities. This is not strictly true. The tool to use to write generic engines that can use _RemoveEntity_ and _SwapEntity_ is the _DynamicEntityDescriptorInfoRef_, it's used like this:
 
 ```csharp
 class BaseHandEntityDescriptor : GenericEntityDescriptor<HandheldRemovalEntityView>
