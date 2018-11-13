@@ -18,21 +18,6 @@ namespace GameServer.ItemStorage.ServerPlayerInventory
                 new EntityBuilder<ServerInventoryMergeEntityViewStruct>(),
                 new EntityBuilder<ServerInventoryCollectAllEntityViewStruct>(),
                 new EntityBuilder<ServerEquipmentMoveEntityViewStruct>(),
-				new EntityBuilder<PlayerQuestEntityViewStruct>(),
-				new EntityBuilder<CollectQuestRewardServerInventoryEntityViewStruct>(),
-                new EntityBuilder<ServerInventoryLoadingEntityViewStruct>(),
-                new EntityBuilder<ServerEnchantmentLoadingInventoryEntityView>(),
-                new EntityBuilder<ServerPlayerDeathDropEntityView>(),
-                new EntityBuilder<ServerCharacterItemDropEntityView>(),
-                new EntityBuilder<ServerInventoryUpdateEntityView>(),
-                new EntityBuilder<ServerInventoryDropCrateCraftingEntityView>(),
-                new EntityBuilder<InterestManagementTargetDispatcherEntityView>(),
-                new EntityBuilder<ServerCharacterPositionEntityViewStruct>(),
-                new EntityBuilder<CharacterWorldPositionEntityView>(),
-        		new EntityBuilder<ServerCharacterSpawnedEntityViewStruct>(),
-                new EntityBuilder<InterestManagementPlayerEntityView>(),
-                new EntityBuilder<InterestManagementTargetEntityViewServer>(),
-                new EntityBuilder<CharacterAnimationSyncEntityViewServer>()
             };
         }
 
@@ -52,14 +37,14 @@ class ClientAIAgentEntityDescriptor : GenericEntityDescriptor<ConditionKillClien
 
 EntityDescriptors are explicitly used when _BuildEntity<>, RemoveEntity<>_ and _SwapEntity<>_ functions are used.
 
-This would force to know the entity to remove and swap inside the engines, meaning that theoretically it's not possible to write generic engines to remove or swap entities. This is not strictly true. The tool to use to write generic engines that can use _RemoveEntity_ and _SwapEntity_ is the _DynamicEntityDescriptorInfoRef_, it's used like this:
+This would force to know the entity to remove and swap inside the engines, meaning that theoretically it's not possible to write generic engines to remove or swap entities. This is not strictly true. The tool to use to write generic engines that can use _RemoveEntity_ and _SwapEntity_ is the _ExtendibleEntityDescriptor_, it's used like this:
 
 ```csharp
 class BaseHandEntityDescriptor : GenericEntityDescriptor<HandheldRemovalEntityView>
     {
     }
 
- class ToolEntityDescriptor : DynamicEntityDescriptorInfoRef<BaseHandEntityDescriptor>
+ class ToolEntityDescriptor : ExtendibleEntityDescriptor<BaseHandEntityDescriptor>
     {
         public ToolEntityDescriptor() : base(new IEntityBuilder[]
         {
@@ -69,7 +54,7 @@ class BaseHandEntityDescriptor : GenericEntityDescriptor<HandheldRemovalEntityVi
         }
     }
     
-    class AnimatedToolEntityDescriptor : DynamicEntityDescriptorInfoRef<BaseHandEntityDescriptor>
+    class AnimatedToolEntityDescriptor : ExtendibleEntityDescriptor<BaseHandEntityDescriptor>
     {
         public AnimatedToolEntityDescriptor() : base(new IEntityBuilder[]
         {
@@ -107,7 +92,7 @@ namespace Game.Handhelds
         {
             int ownerId = entityView.ownerComponent.ownerId;
             int count;
-            var EVSs = entitiesDB.QueryEntities<HandheldRemovalEntityView>(DEPRECATED_SveltoExtensions.DEPRECATED_GROUP, out count);
+            var EVSs = entitiesDB.QueryEntities<HandheldRemovalEntityView>(GROUP, out count);
             for (int i = 0; i < count; i++)
             {
                 var EVS = EVSs[i];
