@@ -1,0 +1,4 @@
+the reasons why these callbacks exist in the first place are very old and actually obsolete now as those reasonings cannot be adopted anymore. Currently they are some times used to listen to DispatchOnSet/Change callbacks, however this reason will soon be invalid too as the future refactored version of DispatchOnSet/Change won't rely on events.
+The real reason why these callbacks are still useful is that you can react on deletion and addition of entities when these actually happen.
+As **BuildEntity** and **RemoveEntity** (and **SwapEntity**) won't Add and Remove entities immediately and as you may never assume when these operations will happen, the only way to react on something removed or added when this actually happens is through these callback.
+In this way you can decouple the code that remove or add the entity from the code that execute the operations due to these events happening.
