@@ -29,8 +29,12 @@ in Svelto.ECS this how you can map the single entities:
 Multiple EnginesRoot work quite well to encapsulate GUI entities and engines. Usually engines will communicate only through the service layer, so they don't need to communicate with other engines root. However if GUIs must communicate between each other, then engines could be put in communication through the use of injected observers. In future I will create a specific solution to let EnginesRoot communicate with each other.
 I know I often talk about "Service Layer", one day I will make my solution officially part of the Svelto Framework.
 
-SignalChain
+### SignalChain
 
 IMO it's very important to exploit the hierarchy nature of GUI elements/widgets. That's why a long time ago I wrote the [Signal Chain Library](https://github.com/sebas77/Svelto.SignalChain). This can be still applied to Svelto.ECS, it's a notification system, similar to the one used in Flash, to let GUI elements communicate through the scene hierarchy, which in case of unity happens through the gameobjects. 
+
+### GUIs with ECS: what's the point?
+
+as part of the theory that the ECS design is a paradigm and that therefore everything can be implemented through ECS, GUIs should be implementable with this design too. While it's proved that MVP pattern matches perfectly the Implementor, Entity and Engine design, you may wonder what the point of using an engine is if there is always one entity to manage. In order to answer this question, it's necessary to think about modular design. Let's keep this simple for everyone: if you have the classic concept of widgets, like list boxes and any other more complex widget, you really would want to write the logic of these widgets once for all. This means that your GUIs that need to use a ListBox should create a ListBox entity; however since no custom data structure should be needed to be used, it would mean that every single listbox entry would be an entity on their turn. This reasoning applied everywhere would lead to the natural building of a GUI framework and reuse of the code, where engines will need to operate over several entities and not just one, according the number of Listbox currently built in this case. This is the theory, while the practice would probably still need more tools and something more akin to a GUI framework to make the job less onerous, but it's something to keep in mind to understand that ECS could be even more valid than the classic MVP pattern for the building of GUI frameworks.
 
 
