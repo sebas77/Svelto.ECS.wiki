@@ -31,7 +31,7 @@ I know I often talk about "Service Layer", one day I will make my solution offic
 
 ### SignalChain
 
-IMO it's very important to exploit the hierarchy nature of GUI elements/widgets. That's why a long time ago I wrote the [Signal Chain Library](https://github.com/sebas77/Svelto.SignalChain). This can be still applied to Svelto.ECS, it's a notification system, similar to the one used in Flash, to let GUI elements communicate through the scene hierarchy, which in case of unity happens through the gameobjects. 
+In my opinion it's very important to exploit the hierarchy nature of GUI elements/widgets. That's why a long time ago I wrote the [Signal Chain Library](https://github.com/sebas77/Svelto.SignalChain). This can be still applied to Svelto.ECS, it's a notification system, similar to the one used in Flash, to let GUI elements communicate through the scene hierarchy, which in case of Unity happens through the gameobjects. 
 
 ### GUIs with ECS: what's the point?
 
