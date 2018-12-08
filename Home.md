@@ -21,6 +21,7 @@ Being the framework extensively used at **Freejam**, I also noticed that it's th
 
 I am not going to talk much about the theories behind the framework in this article, but I want to remind what took me to the path of ditching the use of an **IoC Container** and starting using exclusively the ECS framework: an IoC container is a very dangerous tool if used without Inversion of Control in mind. As you should have read from my previous articles, I differentiate between **Inversion of Creation Control** and **Inversion of Flow Control**. Inversion of Flow Control is basically the **Hollywood principle "Don't call us, we will call you"**. This means that dependencies injected should never been used directly through public methods, in doing so you would just use an IoC container as a substitute of any other form of global injection like singletons. However, once an IoC container is used following the IoC principle, it mainly ends up in using repeatedly the **Template Pattern** to inject managers used only to register the entities to manage. In a real Inversion of Flow Control context, managers are always in charge of handle entities. Does it sounds like what the ECS pattern is about? It indeed does. From this reasoning I took the ECS pattern and evolved it into a rigid framework to the point it can be considered using it like adopting a new coding paradigm.
 
+## [[Compiler Directives]]
 ## [[Composition Root]]
 ## [[Svelto.ECS concepts]]
 ## [[EntityStructs vs EntityView(Struct)s]]
