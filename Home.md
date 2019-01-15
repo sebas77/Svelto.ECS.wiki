@@ -39,6 +39,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Unique Svelto ECS features]]
 ## [[Update Svelto.ECS from a previous version]]
 ## [[ExclusiveGroups to group Entities and manage states]]
+## [[ExclusiveGroups in place of events]]
 ## [[StaticEntityDescriptor vs ExtendibleEntityDescriptor vs DynamicEntityDescriptorInfo]]
 ## [[Why engines can support callbacks on entity added and removed]]
 ## [[Sequencer]]
