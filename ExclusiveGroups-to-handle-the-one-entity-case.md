@@ -1,4 +1,4 @@
-When Svelto.ECS is used to 100% implement the entire application, is not rare to stumble upon the one entity logic scenario. Since we strive to use entity structs instead than entity view structs and implementors, we should compose our entity reusing abstracted entity structs.
+When Svelto.ECS is used to implement the entire application, is not rare to stumble upon the one entity logic scenario. Since we strive to use entity structs instead than entity view structs and implementors, we should compose our entity reusing abstracted entity structs.
 
 In the case of a cursor, we could need to store the position of this cursor, but we shouldn't really use a PositionCursor entity struct, if we already have a more abstracted Position entity struct.
 
