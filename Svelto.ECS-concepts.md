@@ -1,6 +1,16 @@
+## Svelto ECS 2.8 update:
+
+## Svelto ECS 2.7 update:
+
+http://www.sebaslab.com/svelto-2-7-whats-new-and-best-practices/
+
 ## Svelto ECS 2.5 update:
 
+http://www.sebaslab.com/svelto-ecs-2-5-and-allocation-0-code/
+
 ## Svelto ECS 2.0:
+
+**Note: all this stuff I wrote below must be considered partially outdated. For examples the role of the EntityViews and Implementors radically changed over the time **
 
 ### Entities
 
