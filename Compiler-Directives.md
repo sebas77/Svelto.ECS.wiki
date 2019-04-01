@@ -6,4 +6,4 @@ These are the compiler directives used by Svelto.ECS and Svelto.Tasks:
 
 **ENABLE_PLATFORM_PROFILER**: this enables all the PlatformProfiler calls, which for unity is equivalent to begin and end sample. To be used together with PROFILER when the developer wants to profile using the unity profiler.
 
-**RELAXED_ECS** Svelto.ECS now ships with strict ECS rules. For example, entity components can hold only value types that hold only value types without any public function. To relax this, enable this compiler directive.
+**RELAXED_ECS** This is for legacy reason, don't use it on new projects
