@@ -7,11 +7,11 @@ This wiki is by no means a substitute of the many articles written on the http:/
 
 ## At Glance
 
-the simplest way to check the fundamental features of Svelto.ECS is to download the [Vanilla Example](https://github.com/sebas77/Svelto.ECS.Examples.Vanilla). 
-
-https://github.com/sebas77/Svelto.ECS.Examples.Vanilla/blob/master/Svelto.ECS.Example/src/Svelto-ECS-Simplest-Example-Ever/Example/SimpleContext.cs
+the simplest way to check the fundamental features of Svelto.ECS is to download the [Vanilla Example](https://github.com/sebas77/Svelto.ECS.Examples.Vanilla) and the [Mini-Examples] (https://github.com/sebas77/Svelto.MiniExamples)
 
 Unluckily there is no short way to understand the theory behind this code that could look simple, but confusing at the same time. So the only way to proceed is to spend some time reading my articles and trying out the examples provided.
+
+**_Note: at any time the examples could be outdated in relation to the latest code and the latest best practices._**
 
 ## Introduction
 
