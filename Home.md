@@ -11,7 +11,7 @@ the simplest way to check the fundamental features of Svelto.ECS is to download 
 
 Unluckily there is no short way to understand the theory behind this code that could look simple, but confusing at the same time. So the only way to proceed is to spend some time reading my articles and trying out the examples provided.
 
-**_Note: at any time the examples could be outdated in relation to the latest code and the latest best practices._**
+**_Note: at any time the examples could be outdated compared to the latest code and the latest best practices._**
 
 ## Introduction
 
