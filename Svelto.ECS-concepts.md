@@ -1,24 +1,17 @@
 ## Entity:
-         it must be a real and concrete entity that you can explain in terms of game design. The name of each
-         entity should reflect a specific concept from the game design domain
+it must be a real and concrete entity that you can explain in terms of game design. The name of each entity should reflect a specific concept from the game design domain
 ## Engines (Systems):
-         Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs
+Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs
 ## EntityStructs:
-         EntityStructs is the preferred way to store entity data. They are just plain structs of pure data (no
-         objects)
+EntityStructs is the preferred way to store entity data. They are just plain structs of pure data (no objects)
 ## EntitiyViewStructs:
-         EntityViewStructs are used to wrap Objects that come from OOP libraries. You will never use it unless
-         you are forced to mix your ECS code with OOP code because of external libraries or platforms.
-         The Objects are known to svelto through Component Interfaces. 
+EntityViewStructs are used to wrap Objects that come from OOP libraries. You will never use it unless you are forced to mix your ECS code with OOP code because of external libraries or platforms. The Objects are known to svelto through Component Interfaces. 
 ## Component Interfaces:
-         Components must be seen as data holders. In Svelto.ECS components are always interfaces declaring
-         Setters and Getters of Value Types coming from the Objects they wrap 
+Components must be seen as data holders. In Svelto.ECS components are always interfaces declaring Setters and Getters of Value Types coming from the Objects they wrap 
 ## Implementors:
-         The components interfaces must be implemented through Implementors and the implementors are the
-         Objects you need to wrap.
+The components interfaces must be implemented through Implementors and the implementors are the Objects you need to wrap.
 ## EntityDescriptors:
-         Gives a way to formalise your Entity, it also defines the EntityStructs and EntityViewStructs that must
-         be generated once the Entity is built
+Gives a way to formalise your Entity, it also defines the EntityStructs and EntityViewStructs that must be generated once the Entity is built
 
 ## Svelto ECS 2.8 update:
 
