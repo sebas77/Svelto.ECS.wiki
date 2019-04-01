@@ -4,7 +4,7 @@ it must be a real and concrete entity that you can explain in terms of game desi
 Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs
 ## EntityStructs:
 EntityStructs is the preferred way to store entity data. They are just plain structs of pure data (no objects)
-## EntitiyViewStructs:
+## EntityViewStructs:
 EntityViewStructs are used to wrap Objects that come from OOP libraries. You will never use it unless you are forced to mix your ECS code with OOP code because of external libraries or platforms. The Objects are known to svelto through Component Interfaces. 
 ## Component Interfaces:
 Components must be seen as data holders. In Svelto.ECS components are always interfaces declaring Setters and Getters of Value Types coming from the Objects they wrap 
