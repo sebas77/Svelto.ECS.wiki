@@ -1,4 +1,4 @@
-[Outdated, going to be updated]
+[[**Outdated, going to be updated**]]
 
 ## Communication in Svelto.ECS
 
