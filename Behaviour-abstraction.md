@@ -1,4 +1,4 @@
-_Note, to make this article more readable, I will use the words entity view in place of EntityViews, EntitViewStructs and EntityStructs._
+_Note, to make this article more readable, I will use the words entity view in place of EntitViewStructs and EntityStructs._
 
 With ECS in general behaviors are specialized through the specialization of entity data (as opposite of specialization of objects like it happens in OOP). In order to write modular engines, it's necessary to separate the generic behaviors from the specialized ones. Entities could generate modular entity views for generic behaviours and specialized entity views for specialize behaviours, so that you could have:
 
