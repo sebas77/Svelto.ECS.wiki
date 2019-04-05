@@ -7,7 +7,7 @@ EntityStructs is the preferred way to store entity data. They are just plain str
 ## EntityViewStructs:
 EntityViewStructs are used to wrap Objects that come from OOP libraries. You will never use it unless you are forced to mix your ECS code with OOP code because of external libraries or platforms. The Objects are known to svelto through Component Interfaces. 
 ## Component Interfaces:
-Components must be seen as data holders. In Svelto.ECS components are always interfaces declaring Setters and Getters of Value Types coming from the Objects they wrap 
+Components Interfaces must be seen as data holders. In Svelto.ECS EntityViewStructs hold Component Interfaces and these interfaces always declare Setters and Getters of Value Types coming from the Objects they wrap 
 ## Implementors:
 The components interfaces must be implemented through Implementors and the implementors are the Objects you need to wrap.
 ## EntityDescriptors:
