@@ -24,7 +24,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Compiler Directives]]
 ## [[Composition Root]]
 ## [[Svelto.ECS concepts]]
-## [[EntityStructs vs EntityView(Struct)s]]
+## [[EntityStructs and EntityViewStructs]]
 ## [[Svelto.ECS memory layout]]
 ## [[How to design an Engine]]
 ## [[Communication in Svelto.ECS]]
