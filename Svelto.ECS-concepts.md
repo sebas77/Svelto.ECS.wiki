@@ -1,5 +1,5 @@
 ## Entity:
-it must be a real and concrete entity that you can explain in terms of game design. The name of each entity should reflect a specific concept from the game design domain
+it must be a real and concrete entity that you can explain in terms of game design. The name of each entity should reflect a specific concept from the game design domain. Creating abstract entities will lead to see entities just as a data container which would lead to see ECS just as mere procedural + global accessible data paradigm which would lead to spaghetti code all over again.
 ## Engines (Systems):
 Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs
 ## EntityStructs:
