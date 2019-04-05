@@ -1,4 +1,6 @@
-The first step to take when designing a new engine is to ask what entities the engine must manage. Manage is actually misleading as engines must not be seen as managers, but rather as behaviors applied to a system of entities. Next step is to create a new entity view bound to the engine. Existing entity views can be reused only if engines are part of the same or more abstracted context (which can be formalised with the use of namespaces).
+The first step to take when designing a new engine is to ask yourself what entities the engine must manage. Manage is actually misleading as engines must not be seen as managers, but rather as behaviors applied to a system of entities ([Check My SOLID principles applied to ECS article to read more about this](http://www.sebaslab.com/the-quest-for-maintainable-code-and-the-path-to-ecs/). The engine must be able to apply to the specific set of entities on single behaviour, as explained in the Single Responsibility Principle section of my article.
+
+The next step is to start to write immediately your new engine. If the entity doesn't exist yet, you are likely writing a Spawner Engine now, therefore you will need to build the entity through the IEntityFactory interface. The BuildEntity method will need an EntityDescriptor which now you can create based on the definition of the Entity to be used.
 
 [[With Svelto is very important to abstract engine behaviors. | behaviour abstraction]]
 
