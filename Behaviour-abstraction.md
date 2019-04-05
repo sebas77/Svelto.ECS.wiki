@@ -9,3 +9,5 @@ With ECS in general behaviors are specialized through the specialization of enti
 the [Liskov Principle](https://en.wikipedia.org/wiki/Liskov_substitution_principle) is applied in ECS through data abstraction and not class abstraction. A generic Engine must be able to see a specialized Entity through generic entity views without needing to access data of specialize entity views. A specialized engine must be able to use either the specialized data and the generic one. Instead to achieve this with inheritance, it's achieved adding Entity Views. The LSP is applied in this sense: A generic engine can operate on specialized entities through the use of generic entity views.
 
 The LSP is all about modularity. It's about writing generic engines that can add shared behaviors through different set of specialized entities
+
+More on this from my article: http://www.sebaslab.com/the-quest-for-maintainable-code-and-the-path-to-ecs/
