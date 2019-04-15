@@ -1,3 +1,6 @@
+With Svelto ECS 2.8 the scope of DispatchOnSet and DispatchOnChange has been dramatically reduced to the point that they will be used only to let implementors (therefore platform specific events) communicate with one specific engine, which has the responsibility to handle these events. 
+
+With this, I have been often asked how to handle events now. The answer is reactive engines. Reactive engines can be achieved in two ways, through the IReactOnAddAndRemove/IReactOnSwap interfaces and/or through the use of the EventStreams.
 
 
 Currently these callbacks are some times used to listen to _DispatchOnSet/Change_ events, however this reason will soon be invalid too as the future refactored version of DispatchOnSet/Change will work in a different way and won't need the current methods to be used.
