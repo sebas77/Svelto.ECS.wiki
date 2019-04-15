@@ -8,3 +8,5 @@ As **BuildEntity** and **RemoveEntity** (and **SwapEntity**) won't Add and Remov
 In this way you can decouple the code that remove or add the entity from the code that execute the operations due to these events happening.
 
 When groups are used as state of a state machine, the Add and Remove callbacks can then exploited to activate behaviour according from which group (state) an entity is going to be removed from and to which group (state) an entity has been added to.
+
+## [[ExclusiveGroups in place of events]]
