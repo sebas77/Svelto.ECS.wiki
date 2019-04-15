@@ -39,10 +39,9 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Unique Svelto ECS features]]
 ## [[Update Svelto.ECS from a previous version]]
 ## [[ExclusiveGroups to group Entities and manage states]]
-## [[ExclusiveGroups in place of events]]
+## [[Handle events in Svelto.ECS | Why engines can support callbacks on entity added and removed]]
 ## [[ExclusiveGroups to handle the one entity case]]
 ## [[Beyond StaticEntityDescriptor: polymorphic and dynamic EntityDescriptor | StaticEntityDescriptor vs ExtendibleEntityDescriptor vs DynamicEntityDescriptorInfo]]
-## [[Why engines can support callbacks on entity added and removed]]
 ## [[Sequencer]]
 ## [[Example: Create a quest system with Svelto.ECS]]
 ## [[FAQ]] (Tips & Tricks)
