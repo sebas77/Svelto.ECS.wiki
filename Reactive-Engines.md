@@ -5,7 +5,7 @@ With this, I have been often asked how to handle events now. The answer is react
 TO BE CONTINUED....
 
 
-~~Currently these callbacks are some times used to listen to _DispatchOnSet/Change_ events, however this reason will soon be invalid too as the future refactored version of DispatchOnSet/Change will work in a different way and won't need the current methods to be used.
+~~Currently these callbacks are some times used to listen to _DispatchOnSet/Change_ events, however this reason will soon be invalid too as the future refactored version of DispatchOnSet/Change will work in a different way and won't need the current methods to be used.~~
 
 The real reason why these callbacks are still useful is that you can react on deletion and addition of entities when these  events actually happen.
 
