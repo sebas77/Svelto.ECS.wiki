@@ -1,3 +1,5 @@
+## Note: This is outdated an soon I will explain how to make GUI in Svelto properly
+
 It's simple to get confused when it's time to develop GUIs. GUIs are probably the most awkward part to develop in a game. Especially because game developers are often not web or desktop application developers, they may not know many of the vast amount of principles and theories behind the development of GUIs. For example, the Inversion of Control Container was initially designed, and makes much more sense to be used, for GUI based applications.
 
 It would be a big mistake to think that libraries like NGUI, UnityGUI and so on are GUI frameworks. The are only libraries to render, but not manage, GUIs. There isn't much available for Unity in this sense, many frameworks are available on github and some examples are:
