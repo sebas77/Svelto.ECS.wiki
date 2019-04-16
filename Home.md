@@ -3,7 +3,7 @@
 
 Svelto.ECS is the result of years of research and application of the SOLID principles in game developing. It's one of the many implementations of the ECS paradigm available for c# with some novel unique features, introduced to solve the intrinsic issues derived by the use of pattern itself.
 
-This wiki is by no means a substitute of the many articles written on the http://www.sebaslab.com/ blog, but it complements them. **Anyone who has a good understanding of svelto is free to contribute to it. This Wiki really needs your help to stau up to date**
+This wiki is by no means a substitute of the many articles written on the http://www.sebaslab.com/ blog, but it complements them. **Anyone who has a good understanding of svelto is free to contribute to it. This Wiki really needs your help to stay up to date**
 
 ## At Glance
 
