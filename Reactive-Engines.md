@@ -7,8 +7,9 @@ In this way, you can decouple the code that remove or add the entity from the co
 
 The EventStream is instead a new entitiesDB method that allow to communicate, using a publisher/consumer pattern, entities data change between engines and engines root. The pattern usually consists in querying a specific entity as usual, change its data and then publish the fact that this data changed using the egid of the entity just modified. Other engines will separately poll continuously their relative consumer that will be not empty only once one or more entities change are published. EntityStreams work only with pure EntityStructs and once an EntityStruct is published, the EntityStream will hold a copy of that EntityStruct until it's consumed.
 
-Now I will list some scenarios when these callbacks and 
+The following list of possible scenarios will grow over the time with new use cases:
 
-~~When groups are used as state of a state machine, the Add and Remove callbacks can then exploited to activate behaviour according from which group (state) an entity is going to be removed from and to which group (state) an entity has been added to.~~
+* Once the user understand the importance to build entities without entity view structs (in Unity this represent a gameobjectless scenario), then building and removing entities become super cheap. This enable the user to exploit the actual creation and destruction of entities to communicate specific events. For example, in Robocraft, placing a cube is not anymore a change of state of a pre-pooled object, but it's really an entity built on the spot. Other engines can now react on the operation comfortably.
+* when groups are used as state for a state machine, the Swap callback can be exploited to activate behaviour according from which group (state) an entity is going to be removed from and to which group (state) an entity has been added to.
 
 ## [[ExclusiveGroups in place of events]]
