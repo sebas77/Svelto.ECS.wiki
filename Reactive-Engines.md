@@ -12,4 +12,6 @@ The following list of possible scenarios will grow over the time with new use ca
 * Once the user understand the importance to build entities without entity view structs (in Unity this represent a gameobjectless scenario), then building and removing entities become super cheap. This enable the user to exploit the actual creation and destruction of entities to communicate specific events. For example, in Robocraft, placing a cube is not anymore a change of state of a pre-pooled object, but it's really an entity built on the spot. Other engines can now react on the operation comfortably.
 * when groups are used as state for a state machine, the Swap callback can be exploited to activate behaviour according from which group (state) an entity is going to be removed from and to which group (state) an entity has been added to.
 
+related topic:
+
 ## [[ExclusiveGroups in place of events]]
