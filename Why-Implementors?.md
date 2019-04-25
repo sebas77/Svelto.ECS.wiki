@@ -9,6 +9,6 @@ In the BT example, The _Engine_ will see the BehaviourTree node as an ECS compli
 The implementor must see the BT library as a blackbox and you still will need to write the logic that the BT needs inside the engine. However the engine will just set values that the implementor will redirect to the library through the node. At the same time the node/implementor can listen to the library events, which will be redirected to the Engine.
 In this sense the implementor works as a View and the Engine as Presenter of the MVP pattern.
 
-The only exception to the rule that Implementors are used to map OOP libraries, is in case you need to share the same data memory between entities. In this case the implementor will be a normal object and can be used to build multiple entities. The Entities will be able to access to the same data in memory through the implementor reference.
+The only exception to the rule that Implementors are used to map existing OOP libraries, is the case when you need to share the same data memory between entities. In this case the implementor will be a normal object and can be used to build multiple entities. The Entities will be able to access to the same data in memory through the implementor reference.
 
 
