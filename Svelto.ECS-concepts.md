@@ -11,13 +11,13 @@ Components Interfaces must be seen as data holders. In Svelto.ECS EntityViewStru
 ## Implementors:
 The components interfaces must be implemented through Implementors and the implementors are the Objects you need to wrap. In Unity Implementors are always Monobehaviours.
 
-Read also:
+## EntityDescriptors:
+Gives a way to formalise your Entity, it also defines the EntityStructs and EntityViewStructs that must be generated once the Entity is built
+
+## Read also:
 
 ## [[EntityStructs and EntityViewStructs]]
 ## [[Why Implementors?]]
-
-## EntityDescriptors:
-Gives a way to formalise your Entity, it also defines the EntityStructs and EntityViewStructs that must be generated once the Entity is built
 
 ## Svelto ECS 2.8 update:
 
