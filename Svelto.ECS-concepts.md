@@ -14,11 +14,6 @@ The components interfaces must be implemented through Implementors and the imple
 ## EntityDescriptors:
 Gives a way to formalise your Entity, it also defines the EntityStructs and EntityViewStructs that must be generated once the Entity is built
 
-## Read also:
-
-## [[EntityStructs and EntityViewStructs]]
-## [[Why Implementors?]]
-
 ## Svelto ECS 2.8 update:
 
 ## Svelto ECS 2.7 update:
