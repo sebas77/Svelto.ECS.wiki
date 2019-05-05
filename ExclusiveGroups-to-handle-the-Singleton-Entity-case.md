@@ -6,4 +6,4 @@ However when it's time to write the engine for the cursor, we can't surely itera
 
 Groups come to the rescue again, as the entity will be built in the Cursor group, so that we can query the only position that we can find in the Cursor group.
 
-There are other ways to encapsulate abstract entity structs, which are more advanced and I am still investigating, like the extreme contextualization of every feature and the use of separate EngineRoots.
+The use of the **QueryUniqueEntity** method will also communicate to the other coders your intention to have just one unique entity in that specific group.
