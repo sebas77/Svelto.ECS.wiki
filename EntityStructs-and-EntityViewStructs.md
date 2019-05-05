@@ -18,3 +18,7 @@ http://www.sebaslab.com/svelto-ecs-2-5-and-allocation-0-code/
 and this example:
 
 https://github.com/sebas77/Svelto.ECS.Examples.CacheFriendlyECSWithEntityStructs
+
+## Read Also:
+
+[[Why Implementors?]]
