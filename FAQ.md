@@ -1,8 +1,7 @@
  
 _Q. I'm getting compile errors when trying to use the latest Svelto.ECS version_
 
-A. You need at least both the Svelto.ECS and Svelto.Common packages (those are 2 different repositories!) also the latest version of Svelto.ECS uses new C# language features, and as such you need to enable C# 6 and .NET 4.6 (at least) there is already an article that explains that: [Upgrade to C# 6 and .NET 4.6 with Unity And Svelto.ECS](https://eagergames.wordpress.com/2018/08/19/installing-svelto-ecs-along-with-c7-on-unity/)
-
+A. You need at least both the Svelto.ECS and Svelto.Common packages (those are 2 different repositories!) also the latest version of Svelto.ECS uses new C# 7.0 language features. there is already an article that explains that: [Upgrade to C# 7 and .NET 4.6 with Unity And Svelto.ECS](https://eagergames.wordpress.com/2018/08/19/installing-svelto-ecs-along-with-c7-on-unity/)
 
 _Q. Is Svelto.ECS good for small projects and prototypes?_
 
@@ -46,48 +45,15 @@ the result is then stored and retrieved through the designated entity component 
 
 _Q. Can I write cache friendly code with Svelto ECS?_
 
-Of course you can, when you define an Entity Descriptor, you define the EntityViews that are generated once an Entity is built. EntityViews are objects, therefore aren't stored in a cache friendly fashion, however entity descriptor can generate EntityStructs too. Engines can therefore handle the data of the same entity either through objector and structs. when structs are used, they are stored contiguously in memory so that cache friendly code can be written. Entity Structs come with a lot of limitation and the code must be designed with entity structs in mind to be efficient. However most of the time cache friendly code is not really necessary, so the user can decide when it actually helps writing cache friendly code.
+Of course you can, when you define an Entity Descriptor, you define the EntityViewStructs that are generated once an Entity is built. EntityViewStructs contains object references, therefore aren't stored in a cache friendly fashion, however entity descriptor can generate EntityStructs too. Hence, engines can handle the data of the same entity either through objects and structs. when structs are used, they are stored contiguously in memory so that cache friendly code can be written. 
 
 _Q. Can I write multi-threaded code with Svelto ECS?_
 
-thanks to the encapsulated nature of well designed ECS engines, writing their loops on multiple threads is quite simple using Svelto.Tasks. 
+The internal database of Svelto.ECS is NOT thread safe. However if you write your engines with encapsulation in mind, you can achieve thread safety easier than with OOP programming. The EntityStream is instead thread safe.
 
-_Q. How can I build entities from gameobjects already present in the scene?_
-
-The option is available, but not adviced to use, as it's always better to create entities explicitly. In the Survival Example you can find this code:
-
-```csharp
-void BuildEntitiesFromScene(UnityContext contextHolder)
-        {
-            //An EntityDescriptorHolder is a special Svelto.ECS class created to exploit
-            //GameObjects to dynamically retrieve the Entity information attached to it.
-            //A GameObject can be used to hold all the information needed to create
-            //an Entity.
-            //This allows to trigger a sort of polymorphic code that can be re-used to 
-            //create several type of entities.
-            
-            IEntityDescriptorHolder[] entities = contextHolder.GetComponentsInChildren<IEntityDescriptorHolder>();
-            
-            //Although this common pattern in Svelto.ECS application exists to automatically
-            //create entities from gameobjects already presented in the scene,
-            //I still suggest to avoid this method and create entities always
-            //explcitly. EntityDescriptorHolder should be avoided
-            //whenver not strictly necessary.
-
-            for (int i = 0; i < entities.Length; i++)
-            {
-                var entityDescriptorHolder = entities[i];
-                var entityDescriptor = entityDescriptorHolder.RetrieveDescriptor();
-                _entityFactory.BuildEntity
-                (((MonoBehaviour) entityDescriptorHolder).gameObject.GetInstanceID(),
-                    entityDescriptor,
-                    (entityDescriptorHolder as MonoBehaviour).GetComponentsInChildren<IImplementor>());
-            }
-        }
-```
 _Q. how can I create an EntityDescriptor with more than 6 EntityViews?_
 
-A. it's simple. GenericEntityDescriptor and MixedEntityDescriptor are just shortcuts, you can do this instead:
+A. it's simple. GenericEntityDescriptor is just a shortcut, you can do this instead:
 
 ```csharp 
 namespace Simulation.Hardware.Modules
