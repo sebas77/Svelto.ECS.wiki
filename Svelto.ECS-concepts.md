@@ -14,6 +14,9 @@ The components interfaces must be implemented through Implementors and the imple
 ## EntityDescriptors:
 Gives a way to formalise your Entity, it also defines the EntityStructs and EntityViewStructs that must be generated once the Entity is built
 
+## ExclusiveGroups:
+Entities are stored in groups. Groups in SECS are of fundamental importance. They do not just split entities in different containers, they represent the state of the entity itself and should be seen as such. 
+
 ## Svelto ECS 2.8 update:
 
 ## Svelto ECS 2.7 update:
