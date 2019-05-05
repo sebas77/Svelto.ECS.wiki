@@ -20,7 +20,4 @@ a Sequencer can:
 * ensure the order of execution through several steps. Each engine inside each step has the responsibility to trigger the next step through the use of the Next() function
 * create paths with branches and loop using the Condition parameter.
 
-### Observer/Observable
-
-I left the option to use this pattern especially for cases when legacy or not Svelto.ECS code must communicate with Svelto.ECS engines. For all the other cases, it must be used with extreme caution, as there is a high chance to abuse the pattern since it looks familiar to the coder new to Svelto.ECS and Sequencers are usually a better choice.
 
