@@ -4,13 +4,12 @@ Usually standard ECS implementations don't have any form of communication betwee
 
 Knowing so the unique features of Svelto are:
 
-* the concept of EntityViewStruct and Implementor
-* the add and remove entity callback in the engines
-* the data binding system provided by DispatchOnSet and DispatchOnChange
-* the sequencer
-* being able to query entities per index
-* being able to query entities per group
-* all the power provided by Svelto.Tasks
+* The abstraction from underlying OOP platforms through the use of EntityViewStruct, Implementor, DispatchOnSet and DispatchOnChange
+* The ExclusiveGroups and their use as entity states
+* the reactive engines through the add, remove, moveFrom and MoveTo entity callback in the engines
+* the reactive engines through the use of EntityStreams
+* the Sequencer
+* Being able to query entities per index and per group
 
 if you use them wisely, they will be valuable tools to write powerful code, but if abused, could turn your code in spaghetti code again. 
 
