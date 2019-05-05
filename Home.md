@@ -26,7 +26,6 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Svelto.ECS concepts]]
 ## [[Svelto.ECS ExclusiveGroups]]
 ## [[Unique Svelto ECS features]]
-## [[Why Implementors?]]
 ## [[Svelto.ECS memory layout]]
 ## [[How to design an Engine]]
 ## [[Communication in Svelto.ECS]]
