@@ -37,7 +37,6 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Svelto.ECS and FSM]]
 ## [[Svelto.ECS real life best (and bad) practices]]
 ## [[Unique Svelto ECS features]]
-## [[Update Svelto.ECS from a previous version]]
 ## [[ExclusiveGroups to group Entities and manage states]]
 ## [[Handle events in Svelto.ECS - Reactive Engines|Reactive Engines]]
 ## [[ExclusiveGroups to handle the one entity case]]
@@ -45,3 +44,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Sequencer]]
 ## [[Example: Create a quest system with Svelto.ECS]]
 ## [[FAQ]] (Tips & Tricks)
+
+Bonus:
+
+## [[Update Svelto.ECS from a previous version]]
