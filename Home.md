@@ -41,7 +41,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[ExclusiveGroups to group Entities and manage states]]
 ## [[Handle events in Svelto.ECS - Reactive Engines|Reactive Engines]]
 ## [[ExclusiveGroups to handle the one entity case]]
-## [[Beyond StaticEntityDescriptor: polymorphic and dynamic EntityDescriptor|StaticEntityDescriptor vs ExtendibleEntityDescriptor vs DynamicEntityDescriptorInfo]]
+## [[Beyond EntityDescriptor: polymorphic and dynamic EntityDescriptor]]
 ## [[Sequencer]]
 ## [[Example: Create a quest system with Svelto.ECS]]
 ## [[FAQ]] (Tips & Tricks)
