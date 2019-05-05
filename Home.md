@@ -23,8 +23,7 @@ I am not going to talk much about the theories behind the framework in this arti
 
 ## [[Compiler Directives]]
 ## [[Composition Root]]
-## [[Svelto.ECS concepts]]
-## [[Svelto.ECS ExclusiveGroups]]
+## [[Svelto.ECS concepts]] -> [[EntityStructs and EntityViewStructs]] -> [[Why Implementors?]] -> [[Svelto.ECS ExclusiveGroups]]
 ## [[Unique Svelto ECS features]]
 ## [[Svelto.ECS memory layout]]
 ## [[How to design an Engine]]
