@@ -27,7 +27,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Unique Svelto.ECS features | Unique Svelto ECS features]]
 ## [[Svelto.ECS memory layout]]
 ## [[How to design an Engine]]
-## [[Communication in Svelto.ECS | Reactive Engines]]
+## [[Communication in Svelto.ECS, Reactive Engines and the EntityStream | Reactive Engines]]
 ## [[Write Svelto.ECS code at the speed of something fast with refactoring tools]]
 ## [[Svelto.ECS and Unity]]
 ## [[Svelto.ECS and OOP abstraction]]
