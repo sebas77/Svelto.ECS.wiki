@@ -108,5 +108,5 @@ namespace Game.Handhelds
 }
 ```
 
-The **DynamicEntityDescriptorInfo** is instead used to compose behaviors dynamically, when the entity must be built. This may be useful to compose entity views from config files and similar occasions.
+The **DynamicEntityDescriptor** is instead used to compose behaviors dynamically, when the entity must be built. This may be useful to compose entity views from config files and similar occasions.
 
