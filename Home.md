@@ -28,7 +28,6 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Svelto.ECS memory layout]]
 ## [[How to design an Engine]]
 ## [[Communication in Svelto.ECS, Reactive Engines and the EntityStream | Reactive Engines]]
-## [[Write Svelto.ECS code at the speed of something fast with refactoring tools]]
 ## [[Svelto.ECS and Unity]]
 ## [[Svelto.ECS and OOP abstraction]]
 ## [[Svelto.ECS and GUI]]
@@ -40,4 +39,8 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Sequencer]]
 ## [[Example: Create a quest system with Svelto.ECS]]
 ## [[FAQ]] (Tips & Tricks)
+
+**Side notes:**
+
 ## [[Update Svelto.ECS from an old version]]
+## [[Write Svelto.ECS code at the speed of something fast with refactoring tools]]
