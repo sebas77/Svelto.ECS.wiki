@@ -11,6 +11,12 @@ EntityViewStructs implementors can also enable interesting patterns that are esp
 With implementors (which are references of objects), it is possible to create an entity (the vehicle in this case) that could share values with a set of other entities (the guns) though the use of the same Component and Implementor. 
 Nowadays, EntityViewStructs and their components should be used only to abstract underlying platform dependencies or enable specific patterns. For example, consider the case of Unity and Monobehaviours, now imagine you want to write a game that is totally multithreaded. These implementors (as monobehaviours) would be usable on synchronization points, in the main thread, inside few engines. All the other multithreaded engines instead would use entity structs. The synchronization engines will read the entity struct values to be applied to the monobehaviour through the entity view structs. When thread-safe platform are used, then it's possible to be more flexible, but EntityStructs are still preferred for their data coherency and the fact that they are easily serializable.
 
+## Read Also:
+
+## [[Why Implementors?]]
+
+## More about EntityStructs
+
 More about it in my latest article (may be outdated):
 
 http://www.sebaslab.com/svelto-ecs-2-5-and-allocation-0-code/
@@ -18,7 +24,3 @@ http://www.sebaslab.com/svelto-ecs-2-5-and-allocation-0-code/
 and this example:
 
 https://github.com/sebas77/Svelto.ECS.Examples.CacheFriendlyECSWithEntityStructs
-
-## Read Also:
-
-## [[Why Implementors?]]
