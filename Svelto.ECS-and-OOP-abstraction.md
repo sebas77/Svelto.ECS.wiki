@@ -12,3 +12,4 @@ https://github.com/sebas77/Svelto.MiniExamples/blob/bac35a799304444a35422be569e1
 https://github.com/sebas77/Svelto.MiniExamples/blob/master/Example2-Survival/Assets/Code/ECS/Engines/EnemyEngines/EnemyAttackEngine.cs
 https://github.com/sebas77/Svelto.MiniExamples/blob/2cfe6fa1b65acd9fb61712c04d70b58580203451/Example2-Survival/Assets/Code/ECS/EntityViews/Implementors/EnemyTriggerImplementor.cs
 
+It's clear how the Monobehaviour is never known directly by the engine and how the OnTriggerEnter/OnTriggerExit Unity methods are still used to communicate with the Engine that has the responsibility to handle these events. Note that only this engine can handle these events and you would notice it as the way these classes are designed, won't allowed to be used in more than one engine.
