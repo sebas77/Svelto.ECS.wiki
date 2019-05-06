@@ -1,4 +1,4 @@
-##[WIP - placeholder]
+To be able to use ECS purely, the underlying engine must be written using the ECS paradigm too. Unity is moving toward this direction, but alternatively one could theoretically write with Svelto.ECS and C# a complete game engine. Until this is just theory, we will need to interact with OOP based libraries. This interaction can happen at least in two ways, the first one being the use of [EntityViewStructs and Implementors](https://github.com/sebas77/Svelto.ECS/wiki/EntityStructs-and-EntityViewStructs). The secondo being more advanced and discussed in future.
 
 ### DispatchOnSet/DispatchOnChange
 
