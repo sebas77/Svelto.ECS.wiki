@@ -1,11 +1,15 @@
+The ECS paradigm introduces a big shift also regarding communication. While we learned to move away from procedural code when we moved to event based programming, with ECS we need to get back to the origins. ECS communication happens only through polling of entities data. However sometimes it may seems wasteful to iterate over dozens or hundreds of entities when only few entities change, hence the introduction of Reactive Engines. 
+
 With Svelto ECS 2.8 the scope of _DispatchOnSet_ and _DispatchOnChange_ has been drastically reduced to the point that they are meant to be used only to let implementors (and therefore platform specific events) communicate with one specific engine, which has the responsibility to handle these events. 
 
 With this, I have been often asked how to handle events now. The answer is reactive engines. Reactive engines can be achieved in two ways, through the _IReactOnAddAndRemove/IReactOnSwap_ interfaces and/or through the use of the _EventStreams_.
 
-As **BuildEntity** and **RemoveEntity** (and **SwapEntity**) won't add or remove entities immediately and as you can't assume when these operations happen, the only way to react on entities removed or added is through these callbacks. 
-In this way, you can decouple the code that remove or add the entity from the code that execute the operations due to these events happening.
+As **BuildEntity** and **RemoveEntity** (and **SwapEntity**) won't add or remove entities immediately and as you can't assume when these operations happen, the only way to react on entities removed or added is through the callbacks defined by the IReactOnAddAndRemove and IReactOnSwap interfaces. 
+In this way, you can decouple the code that removes or adds the entity from the code that executes the operations due to these events happening.
 
-The EventStream is instead a new entitiesDB method that allow to communicate, using a publisher/consumer pattern, entities data change between engines and engines root. The pattern usually consists in querying a specific entity as usual, change its data and then publish the fact that this data changed using the egid of the entity just modified. Other engines will separately poll continuously their relative consumer that will be not empty only once one or more entities change are published. EntityStreams work only with pure EntityStructs and once an EntityStruct is published, the EntityStream will hold a copy of that EntityStruct until it's consumed.
+The EventStream is instead a new entitiesDB method that allows to communicate, using the publisher/consumer model, entities data change between engines and enginesroots. The pattern usually consists in querying a specific entity as usual, change its data and then publish the fact that this data changed using the EGID of the entity just modified. Other engines will generate their own consumer and separately poll them continuously. The consumer will be not empty only once one or more entities change are published. EntityStreams work only with pure EntityStructs and once an EntityStruct is published, the EntityStream will hold a copy of that EntityStruct until it's consumed.
+
+Check the mini examples to see how to use EntityStreams: https://github.com/sebas77/Svelto.MiniExamples
 
 The following list of possible scenarios will grow over the time with new use cases:
 
