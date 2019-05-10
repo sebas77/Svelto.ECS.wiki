@@ -26,7 +26,7 @@ However when entity views are generated optionally, then the number of optional 
 In this case the EGIDMapper must be used to be able to fetch an entity struct by EGID instead of a simple array index. However, until I introduce the new Sparse Sets based group, this operation must be considered relatively slow. For this reason, when you need to fetch an entity view based on the egid of another entity view that has been being iterated through an array, it's important to be sure that the type of this entity view generate the smaller set. Let's clarify with an example:
 
 ```csharp 
- void Action(GFXPrefabEntityStruct[] array,
+ void Action(GFXPrefabEntityStruct[] array, //array of GFXPrefabEntityStruct from the group exclusiveGroupStruct
                 ExclusiveGroup.ExclusiveGroupStruct exclusiveGroupStruct, uint count, IEntitiesDB arg4,
                 T[] variations)
             {
