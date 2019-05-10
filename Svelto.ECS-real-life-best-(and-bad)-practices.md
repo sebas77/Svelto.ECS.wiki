@@ -19,7 +19,7 @@ I want to move away from EntityViewStruct and implementors, but many things are 
 the link must be broken. The best way to face this design issue is to make the **EntityViewStruct** and even the _implementor/monobehaviours_ as modular as possible. This would make the **EntityViewStructs** less important as they would loose their original meaning, but this is OK. the **ITransformComponent** shouldn't be repeated inside several **EntityViewStruct**, but should be used only through one **TransfromableEntityView**. The implementor shouldn't be one for all, but one for each component. A **TransformImplementor** will be created for the **ITransformComponent**. Several implementors can then be used on a gameobject.
 At this point we can introduce a **TransformEntityStruct** that holds the relevant data, like position and rotation for example. The whole game would always use the **TransformEntityStruct**, effectively moving away from any Unity dependency and then, just when necessary, a TransformingEntitiesEngine will iterate over all the **TransformEntityStruct** values and copy them to the **TransformableEntityView** transform components, which eventually would update Unity objects.
 
-### iterate two entity views without 1:1 relationship:
+### case4: iterate two entity views without 1:1 relationship:
 
 if you are sure that the entities inside a group generate the same subset of entity views, those entity views always have a 1:1 relationship, so that they can be indexed with the same index.
 However when entity views are generated optionally, then the number of optional entity views do not match anymore with the number of entities. This means that if you iterate a not optional entity view, you cannot use the same index used to iterate other entity views. 
