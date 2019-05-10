@@ -19,6 +19,32 @@ I want to move away from EntityViewStruct and implementors, but many things are 
 the link must be broken. The best way to face this design issue is to make the **EntityViewStruct** and even the _implementor/monobehaviours_ as modular as possible. This would make the **EntityViewStructs** less important as they would loose their original meaning, but this is OK. the **ITransformComponent** shouldn't be repeated inside several **EntityViewStruct**, but should be used only through one **TransfromableEntityView**. The implementor shouldn't be one for all, but one for each component. A **TransformImplementor** will be created for the **ITransformComponent**. Several implementors can then be used on a gameobject.
 At this point we can introduce a **TransformEntityStruct** that holds the relevant data, like position and rotation for example. The whole game would always use the **TransformEntityStruct**, effectively moving away from any Unity dependency and then, just when necessary, a TransformingEntitiesEngine will iterate over all the **TransformEntityStruct** values and copy them to the **TransformableEntityView** transform components, which eventually would update Unity objects.
 
+### iterate two entity views without 1:1 relationship:
+
+if you are sure that the entities inside a group generate the same subset of entity views, those entity views always have a 1:1 relationship, so that they can be indexed with the same index.
+However when entity views are generated optionally, then the number of optional entity views do not match anymore with the number of entities. This means that if you iterate a not optional entity view, you cannot use the same index used to iterate other entity views. 
+In this case the EGIDMapper must be used to be able to fetch an entity struct by EGID instead of a simple array index. However, until I introduce the new Sparse Sets based group, this operation must be considered relatively slow. For this reason, when you need to fetch an entity view based on the egid of another entity view that has been being iterated through an array, it's important to be sure that the type of this entity view generate the smaller set. Let's clarify with an example:
+
+```csharp 
+ void Action(GFXPrefabEntityStruct[] array,
+                ExclusiveGroup.ExclusiveGroupStruct exclusiveGroupStruct, uint count, IEntitiesDB arg4,
+                T[] variations)
+            {
+var EGIDMApper = entitiesDB.QueryMappedEntities<ShaderParameterEntityStruct<T>>(exclusiveGroupStruct);
+                
+                for (int i = 0; i < count; ++i)
+                {
+                    {
+                        if (EGIDMApper.TryQueryEntity(array[i].ID.entityID, out var shaderParam))
+                        {
+                            variations[index++] = shaderParam.value;
+                        }
+                    }
+                }
+}```
+
+this example would be valid if the number of GFXPrefabEntityStruct are less than the number of ShaderParameterEntityStruct<T> so that there are less TryQueryEntity to perform
+
 ## Bad practices (don't do it)
 
 * cache entity views locally. EntityStruct and EntityViewStruct cannot be cached anyway and EntityView as classes are considered deprecated.
