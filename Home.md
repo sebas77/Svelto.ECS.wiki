@@ -33,10 +33,10 @@ I am not going to talk much about the theories behind the framework in this arti
 ## [[Svelto.ECS and SOLID principles]]
 ## [[Svelto.ECS and Unit tests]]
 ## [[Svelto.ECS and FSM]]
-## [[Svelto.ECS real life best (and bad) practices]]
 ## [[Beyond EntityDescriptor: polymorphic and dynamic EntityDescriptor]]
 ## [[Sequencer]]
 ## [[Example: Create a quest system with Svelto.ECS]]
+## [[Svelto.ECS real life best (and bad) practices]]
 ## [[FAQ]] (Tips & Tricks)
 
 ***
