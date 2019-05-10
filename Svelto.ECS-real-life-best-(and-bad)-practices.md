@@ -41,9 +41,10 @@ var EGIDMApper = entitiesDB.QueryMappedEntities<ShaderParameterEntityStruct<T>>(
                         }
                     }
                 }
-}```
+}
+```
 
-this example would be valid if the number of GFXPrefabEntityStruct are less than the number of ShaderParameterEntityStruct<T> so that there are less TryQueryEntity to perform
+this example would be valid if the number of **GFXPrefabEntityStruct** are less than the number of **ShaderParameterEntityStruct<T>** so that there are less **TryQueryEntity** to perform
 
 ## Bad practices (don't do it)
 
