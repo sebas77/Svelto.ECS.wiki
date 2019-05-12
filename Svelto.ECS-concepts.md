@@ -1,13 +1,22 @@
+## _Note: this page alone won't be sufficient to explain the basic concepts, you must read also the articles at the end of the page (from the oldest to the newest)_
+
+![](https://github.com/sebas77/GithubWikiImages/blob/master/Svelto-ECS-1.jpg)
+
 ## Entity:
 it must be a real and concrete entity that you can explain in terms of game design. The name of each entity should reflect a specific concept from the game design domain. Creating abstract entities will lead to see entities just as a data container which would lead to see ECS just as mere procedural + global accessible data paradigm which would lead to spaghetti code all over again.
+
 ## Engines (Systems):
 Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs
+
 ## EntityStructs:
-EntityStructs is the preferred way to store entity data. They are just plain structs of pure data (no objects)
+EntityStructs is the preferred way to store the _entity data_. They are just plain structs of pure data (no objects).
+
 ## EntityViewStructs:
-EntityViewStructs are used to wrap Objects that come from OOP libraries. You will never use it unless you are forced to mix your ECS code with OOP code because of external libraries or platforms. The Objects are known to svelto through Component Interfaces. 
+EntityViewStructs are used to wrap Objects that come from OOP libraries. You will never use it unless you need to mix your ECS code with OOP code because of external libraries or platforms (including Unity itself). The OOP Objects are known to Svelto through Component Interfaces. 
+
 ## Component Interfaces:
 Components Interfaces must be seen as data holders. In Svelto.ECS EntityViewStructs hold Component Interfaces and these interfaces always declare Setters and Getters of Value Types coming from the Objects they wrap 
+
 ## Implementors:
 The components interfaces must be implemented through Implementors and the implementors are the Objects you need to wrap. In Unity Implementors are always Monobehaviours.
 
