@@ -19,6 +19,8 @@ Entities are stored in groups. Groups in SECS are of fundamental importance. The
 
 ## Svelto ECS 2.8 update:
 
+http://www.sebaslab.com/introducing-svelto-ecs-2-8/
+
 ## Svelto ECS 2.7 update:
 
 http://www.sebaslab.com/svelto-2-7-whats-new-and-best-practices/
