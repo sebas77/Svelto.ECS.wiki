@@ -15,7 +15,7 @@ in Svelto ECS the entity template is the EntityDescriptor. It gives a way to for
 the EGID is the ID of your entity. The concept of EGID in Svelto is a bit more complicated than that. It is formed by the actual entity ID and the group ID of the group the entity belongs to. the ID part is constant, but the groupID can change if the entity moves between groups.
 
 ## Engines (Systems):
-Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs
+Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs. Engine can query entity views through the entitiesDB. Read more about it here: https://github.com/sebas77/Svelto.ECS/wiki/How-to-design-an-Engine
 
 ## EntityStructs:
 EntityStructs is the preferred way to store the _entity data_. They are just plain structs of pure data (no objects).
