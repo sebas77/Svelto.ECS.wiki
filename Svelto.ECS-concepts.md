@@ -3,7 +3,16 @@
 ![](https://github.com/sebas77/GithubWikiImages/blob/master/Svelto-ECS-1.jpg)
 
 ## Entity:
-it must be a real and concrete entity that you can explain in terms of game design. The name of each entity should reflect a specific concept from the game design domain. Creating abstract entities will lead to see entities just as a data container which would lead to see ECS just as mere procedural + global accessible data paradigm which would lead to spaghetti code all over again.
+The concept of Entity is abstracted in ECS paradigm, meaning an Entity object doens't actually exist. While this is true in Svelto too, conceptually it must be seen as a real entity that can be explained in game design terms. The name of each entity should reflect a specific concept from the game design domain. The risk of using abstract entities is to see entities just as a data container which would lead to use ECS just as a mere procedural + global accessible data paradigm which would lead to spaghetti code all over again.
+
+## IEntitiesDB
+if you see entities as just IDs to a collection of data structures that belong to that entity, the ID can be seen as a primary key of a database, while the data as a record in a table defined by the entity template.
+
+## EntityDescriptors:
+in Svelto ECS the entity template is the EntityDescriptor. It gives a way to formalise your Entity, it also defines the EntityStructs and EntityViewStructs that must be generated once the Entity is built
+
+## EGID
+the EGID is the ID of your entity. The concept of EGID in Svelto is a bit more complicated than that. It is formed by the actual entity ID and the group ID of the group the entity belongs to. the ID part is constant, but the groupID can change if the entity moves between groups.
 
 ## Engines (Systems):
 Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs
@@ -19,9 +28,6 @@ Components Interfaces must be seen as data holders. In Svelto.ECS EntityViewStru
 
 ## Implementors:
 The components interfaces must be implemented through Implementors and the implementors are the Objects you need to wrap. In Unity Implementors are always Monobehaviours.
-
-## EntityDescriptors:
-Gives a way to formalise your Entity, it also defines the EntityStructs and EntityViewStructs that must be generated once the Entity is built
 
 ## ExclusiveGroups:
 Entities are stored in groups. Groups in SECS are of fundamental importance. They do not just split entities in different containers, they represent the state of the entity itself and should be seen as such. 
