@@ -23,22 +23,24 @@ I am not going to talk much about the theories behind the framework in this arti
 
 ### _Before to start: Remember this wiki alone won't be sufficient to understand Svelto ECS, please research using all the resources available from https://github.com/sebas77/Svelto.ECS/blob/master/README.md_
 
-## [[Composition Root]]
-## [[Svelto.ECS concepts]] And [[EntityStructs and EntityViewStructs]] And [[Svelto.ECS ExclusiveGroups]]
-## [[Unique Svelto.ECS features | Unique Svelto ECS features]]
-## [[Svelto.ECS memory layout]]
-## [[How to design an Engine]]
-## [[Communication in Svelto.ECS, Reactive Engines and the EntityStream | Reactive Engines]]
-## [[Svelto.ECS and OOP abstraction]]
-## [[Svelto.ECS and GUI]]
-## [[Svelto.ECS and SOLID principles]]
-## [[Svelto.ECS and Unit tests]]
-## [[Svelto.ECS and FSM]]
-## [[Beyond EntityDescriptor: polymorphic and dynamic EntityDescriptor]]
-## [[Sequencer]]
-## [[Example: Create a quest system with Svelto.ECS]]
-## [[Svelto.ECS real life best (and bad) practices]]
-## [[FAQ]] (Tips & Tricks)
+## Pages:
+
+### [[Composition Root]]
+### [[Svelto.ECS concepts]] And [[EntityStructs and EntityViewStructs]] And [[Svelto.ECS ExclusiveGroups]]
+### [[Unique Svelto.ECS features | Unique Svelto ECS features]]
+### [[Svelto.ECS memory layout]]
+### [[How to design an Engine]]
+### [[Communication in Svelto.ECS, Reactive Engines and the EntityStream | Reactive Engines]]
+### [[Svelto.ECS and OOP abstraction]]
+### [[Svelto.ECS and GUI]]
+### [[Svelto.ECS and SOLID principles]]
+### [[Svelto.ECS and Unit tests]]
+### [[Svelto.ECS and FSM]]
+### [[Beyond EntityDescriptor: polymorphic and dynamic EntityDescriptor]]
+### [[Sequencer]]
+### [[Example: Create a quest system with Svelto.ECS]]
+### [[Svelto.ECS real life best (and bad) practices]]
+### [[FAQ]] (Tips & Tricks)
 
 ***
 
