@@ -30,7 +30,10 @@ Components Interfaces must be seen as data holders. In Svelto.ECS EntityViewStru
 The components interfaces must be implemented through Implementors and the implementors are the Objects you need to wrap. In Unity Implementors are always Monobehaviours.
 
 ## ExclusiveGroups:
-Entities are stored in groups. Groups in SECS are of fundamental importance. They do not just split entities in different containers, they represent the state of the entity itself and should be seen as such. 
+Entities are stored in groups. Groups in SECS are of fundamental importance. They do not just split entities in different containers, they represent the state of the entity itself and should be seen as such. When the code reach a given complexity, ExclusiveGroups must be fully understood. For this reason read:
+
+https://github.com/sebas77/Svelto.ECS/wiki/Svelto.ECS-ExclusiveGroups
+https://github.com/sebas77/Svelto.ECS/wiki/Svelto.ECS-memory-layout
 
 ## Svelto ECS 2.8 update:
 
