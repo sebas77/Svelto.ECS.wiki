@@ -18,10 +18,10 @@ the EGID is the ID of your entity. The concept of EGID in Svelto is a bit more c
 Where all the logic lies. Engines operates on EntityViewStructs and EntityStructs. Engine can query entity views through the entitiesDB. Read more about it here: https://github.com/sebas77/Svelto.ECS/wiki/How-to-design-an-Engine
 
 ## EntityStructs:
-EntityStructs is the preferred way to store the _entity data_. They are just plain structs of pure data (no objects).
+EntityStructs is the preferred way to store the _entity data_. They are just plain structs of pure data (no objects). The promote data modularity and they should be very abstracted. Entities become specialized through the composition of this data, because more entity structs an entity generate, more engines will consequentially apply behavior on them.
 
 ## EntityViewStructs:
-EntityViewStructs are used to wrap Objects that come from OOP libraries. You will never use it unless you need to mix your ECS code with OOP code because of external libraries or platforms (including Unity itself). The OOP Objects are known to Svelto through Component Interfaces. 
+EntityViewStructs are used to wrap Objects that come from OOP libraries. You shouldn't use them unless you need to mix your ECS code with OOP code of external libraries or underlying platforms (including Unity itself). The OOP Objects are known to Svelto through Component Interfaces. Because of the object nature, EntityViewStruct components data can be reinterpret (the same implementor can implement several component interfaces) so that an EntityViewStruct can be designed around engines. This must be done cautiously, as modular EntityViewStructs are still prefer over "fat" entity view structs 
 
 ## Component Interfaces:
 Components Interfaces must be seen as data holders. In Svelto.ECS EntityViewStructs hold Component Interfaces and these interfaces always declare Setters and Getters of Value Types coming from the Objects they wrap 
