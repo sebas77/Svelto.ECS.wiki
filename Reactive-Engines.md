@@ -23,7 +23,7 @@ The EventStream is instead a new entitiesDB method that allows to communicate, u
  entitiesDB.QueryEntity<ButtonEntityStruct>(egid) = new ButtonEntityStruct(egid, value);
             
             entitiesDB.PublishEntityChange<ButtonEntityStruct>(egid);
-`
+```
 
 ### Consume (listen)
 
@@ -42,7 +42,7 @@ The EventStream is instead a new entitiesDB method that allows to communicate, u
 
                 yield return null;
             }
-`
+```
 
 Note that a consumer can consume regardless the group or according a specific group.
 
