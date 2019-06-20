@@ -8,8 +8,10 @@ The current standard use is:
 
 using (var profiler = new PlatformProfiler("Svelto.ECS - Entities Submission")) //this triggers the first profile too
 {
-        using (profiler.Sample("Remove and Swap operations")) //subsequential profiling are done in this way
+       //....stuff....
+       using (profiler.Sample("Remove and Swap operations")) //subsequent profilings are done in this way
        {
+             //...even more stuff....
        }
 }
 ```
