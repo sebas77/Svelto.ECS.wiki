@@ -38,7 +38,7 @@ I am not going to talk much about the theories behind the framework in this arti
 ### [[Svelto.ECS and FSM]]
 ### [[Beyond EntityDescriptor: polymorphic and dynamic EntityDescriptor]]
 ### [[Sequencer]]
-### [[Example: Create a quest system with Svelto.ECS]]
+### [[Example: filter groups at engine level (keep track of the groups to use)]]
 ### [[Svelto.ECS real life best (and bad) practices]]
 ### [[FAQ]] (Tips & Tricks)
 
