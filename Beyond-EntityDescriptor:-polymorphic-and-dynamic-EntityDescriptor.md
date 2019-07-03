@@ -108,5 +108,5 @@ namespace Game.Handhelds
 }
 ```
 
-The **DynamicEntityDescriptor** is instead used to compose behaviors dynamically, when the entity must be built. This may be useful to compose entity views from config files and similar occasions.
+The **DynamicEntityDescriptor** is instead used to compose behaviors dynamically, when the entity must be built. This may be useful to compose entity views from config files and similar occasions. Although DynamicEntityDescriptor is a struct, it allocates every time it's newed. This can be avoided. EntityDescriptors are ultimately considered static classes and they never change at run time. Therefore is possible to preallocate the DynamicEntityDescriptors if they are setup at initialization time and use the preallocated descriptors at run time.
 
