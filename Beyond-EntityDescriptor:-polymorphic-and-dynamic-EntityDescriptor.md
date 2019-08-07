@@ -1,4 +1,4 @@
-The **IEntityDescriptor** interface is fundamental in the development of Svelto code as it represents the Entity to build. More specifically, it represents the set of entity views (EntityViewStructs and EntityStructs) to generate and add in the entity database.
+The **IEntityDescriptor** interface is fundamental to develop Svelto code as it represents the Entity to build. More specifically, it represents the set of entity views (EntityViewStructs and EntityStructs) to generate and add in the entity database.
 
 In theory you are supposed to implement the IEntityDescriptor interface using this pattern:
 
