@@ -1,6 +1,6 @@
 ## Welcome to the Svelto.ECS wiki! 
 
-### **Warning: Since Svelto ECS 3.0 will be soon out of beta, the Svelto wiki is largely outdated. I will not find the time to personally update it any time soon, so your main references must be the Svelto Miniexamples, the Svelto.ECS tests and my blog HTTPs://sebaslab.com**
+### **Warning: Since Svelto ECS 3.0 will be soon out of beta, this wiki is mostly outdated. I will not find the time to personally update it any time soon, so your main references must be the Svelto Miniexamples, the Svelto.ECS tests and my blog HTTPs://sebaslab.com**
 
 ### Please feel free to modify this wiki if you can add more value!
 
