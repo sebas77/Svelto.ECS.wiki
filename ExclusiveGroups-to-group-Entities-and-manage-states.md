@@ -17,22 +17,17 @@ public static readonly ExclusiveGroup[] Players = { PlayerSoldierGroup, PlayerMo
 
 this example is a bit advanced already as it shows how it is possible to use ExclusiveGroups to manage entities states too. For example is possible to switch entities between these "leaves" groups (AISoldierGroup, AIMonsterGroup, PlayerSoldierGroup, PlayerMonsterGroup) to change their behaviour at run time using the **SwapEntityGroup** method. Group aggregation is useful to apply shared behaviours between entities (which usually are linked to more abstracted engines)
 
-you can iterate using:
+groups of entities can be iterated using a pattern similar to:
 ```csharp
-void ExecuteOnAllEntities<T>(ExclusiveGroup[] groups, EntitiesAction<T> action) where T : IEntityStruct;
-```
-or simply:
-```csharp
-foreach (ExclusiveGroup agentsGroup in ServerAIExclusiveGroups.MovingAgentGroups)
-{
-     int numEntities = 0;
-     var entities = entitiesDB.QueryEntities<ServerAgentSteeringEntityViewStruct>(agentsGroup, out numEntities);
-     
-     for (int i = 0; i < numEntities; i++)
-     {
-         ServerAgentSteeringEntityViewStruct serverAgentSteeringEntityViewStruct = entities[i];
-     }
-}
+foreach (var ((as, cs, bs, count), exclusiveGroupStruct) in entitiesDB.QueryEntities<A, B, C>(groups))
+            {
+                    for (uint i = 0; i < count; ++i)
+                    {
+                        ref var a= ref as[i];
+                        ref var b= ref bs[i];
+                        ref var c= ref cs[i];
+                    }
+            }
 ```
 
 It's possible to push the concept of groups as state up to the point to use them as FSM states. Using the Add and Remove callbacks would be possible to decide what behaviours to trigger when an entity is added in a specific group and when an entity is removed from a specific group.
