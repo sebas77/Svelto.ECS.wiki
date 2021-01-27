@@ -15,7 +15,7 @@ public static readonly ExclusiveGroup[] Players = { PlayerSoldierGroup, PlayerMo
 }
 ```
 
-this example is a bit advanced already as it shows how it is possible to use ExclusiveGroups to manage entities states too. For example is possible to switch the entity between these "leaves" groups (AISoldierGroup, AIMonsterGroup, PlayerSoldierGroup, PlayerMonsterGroup) to change their behaviour at run time using the **SwapEntityGroup** method. Group aggregation is useful to apply shared behaviours between entities (which usually are linked to more abstracted engines)
+this example is a bit advanced already as it shows how it is possible to use ExclusiveGroups to manage entities states too. For example is possible to switch entities between these "leaves" groups (AISoldierGroup, AIMonsterGroup, PlayerSoldierGroup, PlayerMonsterGroup) to change their behaviour at run time using the **SwapEntityGroup** method. Group aggregation is useful to apply shared behaviours between entities (which usually are linked to more abstracted engines)
 
 you can iterate using:
 ```csharp
