@@ -1,4 +1,4 @@
-The new version of Svelto forces the use of groups when entities are built and queries, plus now is mandatory to use ExclusiveGroups when an entity must be set in a group.
+The new version of Svelto forces the use of groups when entities are built and queried, plus now is mandatory to use ExclusiveGroups when an entity must be set in a group.
 Exclusive groups are best to be declared inside public static classes following this pattern:
 
 ```csharp
