@@ -32,4 +32,3 @@ foreach (var ((As, Bs, Cs, count), exclusiveGroupStruct) in entitiesDB.QueryEnti
 
 It's possible to push the concept of groups as state up to the point to use them as FSM states. Using the Add and Remove callbacks would be possible to decide what behaviours to trigger when an entity is added in a specific group and when an entity is removed from a specific group.
 
-https://github.com/sebas77/Svelto.ECS/wiki/Why-engines-can-support-callbacks-on-entity-added-and-removed
