@@ -16,7 +16,7 @@ public static readonly ExclusiveGroup[] Players = { PlayerSoldierGroup, PlayerMo
 }
 ```
 
-this example is actually quite advanced already and it shows how you can use ExclusiveGroups to manage entities states too. Having an engine for each "leaf" state (soldier managed by AI, soldier managed by Player, monster managed by AI and monster managed by player) you can switch the entity between these groups to change their behavior using the **SwapEntityGroup** method. The very nice pattern is that through the arrays _Soldiers_, _Monsters_, _AI_ and _Players_ you can iterate over the entities regardless their current state. 
+this example is a bit advanced already as it shows how it is possible to use ExclusiveGroups to manage entities states too. For example, with an engine for each "leaf" state (soldiers managed by AI, soldiers managed by Player, monsters managed by AI and monsters managed by player) is possible to switch the entity between these groups to change their behaviour at run time using the **SwapEntityGroup** method. The very nice pattern is that through the arrays _Soldiers_, _Monsters_, _AI_ and _Players_ you can iterate over the entities regardless of their current state. 
 
 you can iterate using:
 ```csharp
