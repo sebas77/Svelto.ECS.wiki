@@ -19,13 +19,13 @@ this example is a bit advanced already as it shows how it is possible to use Exc
 
 groups of entities can be iterated using a pattern similar to:
 ```csharp
-foreach (var ((as, cs, bs, count), exclusiveGroupStruct) in entitiesDB.QueryEntities<A, B, C>(groups))
+foreach (var ((As, Bs, Cs, count), exclusiveGroupStruct) in entitiesDB.QueryEntities<A, B, C>(groups))
             {
                     for (uint i = 0; i < count; ++i)
                     {
-                        ref var a= ref as[i];
-                        ref var b= ref bs[i];
-                        ref var c= ref cs[i];
+                        ref var a= ref As[i];
+                        ref var b= ref Bs[i];
+                        ref var c= ref Cs[i];
                     }
             }
 ```
