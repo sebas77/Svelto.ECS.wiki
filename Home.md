@@ -7,7 +7,7 @@ The [mini examples](https://github.com/sebas77/Svelto.MiniExamples) are highly d
 The order of things you can do to learn Svelto.ECS is the following:
 
 - Read the article: https://www.sebaslab.com/whats-new-in-svelto-ecs-3-0/
-- Study the mini-examples, in order: No 5, No 2, No 4, No 6, No 1 (optionally the other ones). _Study all of them even if they are not developed on the platform you intend to use._
+- Study the mini-examples, in order: No 5, No 2, No 4, No 6, No 1 (optionally the other ones). **_Study all of them even if they are not developed on the platform you intend to use._**
 - Ask all you need to ask on the Svelto discord channel: https://discord.gg/3qAdjDb
 
 There is a publicly published mind-map, editable by everyone. The idea is to write down in the mindmap all the main concepts of Svelto.ECS. It's another piece of documentation I won't have the time to maintain, so if you feel like it's a good idea and you know Svelto.ECS, please feel free to add information: https://mm.tt/1754393071?t=S5DhggUS9N
