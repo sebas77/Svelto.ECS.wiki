@@ -1,6 +1,6 @@
 ## Welcome to the Svelto.ECS wiki! 
 
-Unfortunately, I realised that updating the wiki alone was too time-consuming and it would be much better to invest the time on developing Svelto.ECS and its mini examples.
+Unfortunately, I realised that updating the wiki alone was too time-consuming and it would be much better to invest the time in developing Svelto.ECS and its mini examples.
 
 The [mini examples](https://github.com/sebas77/Svelto.MiniExamples) are highly documented so you should be able to get all you need from there. However, you need to study them all, as pieces of information are not repeated between examples.
 
@@ -14,3 +14,5 @@ The order of things you can do to learn Svelto.ECS is the following:
 There is a publicly published mind-map, editable by everyone. The idea is to write down in the mindmap all the main concepts of Svelto.ECS. It's another piece of documentation I won't have the time to maintain, so if you feel like it's a good idea and you know Svelto.ECS, please feel free to add information: https://mm.tt/1754393071?t=S5DhggUS9N
 
 The old wiki is still linked just for reference: https://github.com/sebas77/Svelto.ECS/wiki/Old-Wiki,-Svelto-1.x-and-2.x
+
+Note that I won't have any time to work on documentation, as I will always be busy writing more articles on sebaslab.com, developing more Svelto.ECS features and writing new mini-examples and unit tests. Documentation is going to be absolutely a community-based effort, so your best chance is to share your insights on our discord channel.
