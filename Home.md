@@ -8,6 +8,7 @@ The order of things you can do to learn Svelto.ECS is the following:
 
 - Read the article: https://www.sebaslab.com/whats-new-in-svelto-ecs-3-0/
 - Study the mini-examples, in order: No 5, No 2, No 4, No 6, No 1 (optionally the other ones). **_Study all of them even if they are not developed on the platform you intend to use._**
+- if you are looking for a quick hello world check this mini example: https://github.com/sebas77/Svelto.MiniExamples/tree/master/Example5-Net-HelloWorld
 - Read the article: https://www.sebaslab.com/oop-abstraction-layer-in-a-ecs-centric-application/
 - Ask all you need to ask on the Svelto discord channel: https://discord.gg/3qAdjDb
 
