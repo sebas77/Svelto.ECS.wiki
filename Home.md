@@ -8,8 +8,8 @@ The order of things you can do to learn Svelto.ECS is the following:
 
 - Read the article: https://www.sebaslab.com/whats-new-in-svelto-ecs-3-0/
 - Study the mini-examples, in order: No 5, No 2, No 4, No 6, No 1 (optionally the other ones). **_Study all of them even if they are not developed on the platform you intend to use._**
+- Read the following article which is fundamental is you intend to mix ECS with OOP: https://www.sebaslab.com/oop-abstraction-layer-in-a-ecs-centric-application/
 - if you are looking for a quick hello world check this mini example: https://github.com/sebas77/Svelto.MiniExamples/tree/master/Example5-Net-HelloWorld
-- Read the article which is fundamental is you intend to mix ECS with OOP: https://www.sebaslab.com/oop-abstraction-layer-in-a-ecs-centric-application/
 - Ask all you need to ask on the Svelto discord channel: https://discord.gg/3qAdjDb
 
 There is a publicly published mind-map, editable by everyone. The idea is to write down in the mindmap all the main concepts of Svelto.ECS. It's another piece of documentation I won't have the time to maintain or even complete, so if you feel like it's a good idea and you know Svelto.ECS, please feel free to add information: https://mm.tt/1754393071?t=S5DhggUS9N 
