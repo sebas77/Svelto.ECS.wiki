@@ -2,7 +2,7 @@
 
 This wiki is community-driven since, unfortunately, I realised that updating the wiki alone consumes too much time that I better invest in developing Svelto.ECS and its mini examples.
 
-As CTO of Freejam I believe that studying and running code is the best way to learn a new framework, so I put a lot of effort into maintaining the [mini examples](https://github.com/sebas77/Svelto.MiniExamples) that are highly documented. With them, you should be able to learn Svelto.ECS. However, each mini example may show different pieces of information so you would need to study them all, even if implemented on a platform different from the one you intend to use.
+I believe that studying and running code is the best way to learn a new framework, so I put a lot of effort into maintaining the [mini examples](https://github.com/sebas77/Svelto.MiniExamples) that are highly documented. With them, you should be able to learn Svelto.ECS. However, each mini example may show different pieces of information so you would need to study them all, even if implemented on a platform different from the one you intend to use.
 
 The order of things you can do to learn Svelto.ECS is the following:
 
