@@ -12,7 +12,7 @@ The order of things you can do to learn Svelto.ECS is the following:
 - if you are looking for a quick hello world check this mini example: https://github.com/sebas77/Svelto.MiniExamples/tree/master/Example5-Net-HelloWorld
 - Ask all you need to ask on the Svelto discord channel: https://discord.gg/3qAdjDb
 
-While if you want to understand the rationale behind using ECS you could read my articles:
+While if you want to understand the rationale behind using ECS you could read my articles (from the most recent to the oldest):
 
 * [OOP abstraction layer in an ECS-centric application](https://www.sebaslab.com/oop-abstraction-layer-in-a-ecs-centric-application/) (this article is important for starters!)
 * [ECS abstraction layers and module encapsulation](https://www.sebaslab.com/ecs-abstraction-layers-and-modules-encapsulation/)
