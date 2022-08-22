@@ -12,6 +12,7 @@ The order of things you can do to learn Svelto.ECS is the following:
 - if you are looking for a quick hello world check this mini example: https://github.com/sebas77/Svelto.MiniExamples/tree/master/Example5-Net-HelloWorld
 - Read the article https://www.sebaslab.com/svelto-ecs-3-3-and-the-new-filters-api/
 - Ask your FAQ kind of question on our Discussions (after you check the current answers): https://github.com/sebas77/Svelto.ECS/discussions
+- Unit tests are full of hints too[https://github.com/sebas77/Svelto.ECS.Tests](https://github.com/sebas77/Svelto.ECS.Tests)
 - Ask all you need to ask on the Svelto discord channel: https://discord.gg/3qAdjDb
 
 While if you want to understand the rationale behind using ECS you could read my articles (from the most recent to the oldest):
