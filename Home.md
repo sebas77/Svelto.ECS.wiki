@@ -7,7 +7,7 @@ I believe that studying and running code is the best way to learn a new framewor
 The order of things you can do to learn Svelto.ECS is the following:
 
 - Read the article https://www.sebaslab.com/whats-new-in-svelto-ecs-3-0/ 
-- Study the [mini-examples](https://github.com/sebas77/Svelto.MiniExamples), in order: No 5, No 2, No 4, No 6, No 1 (optionally the other ones). **_Study all of them even if they are not developed on the platform you intend to use._**
+- Study the [mini-examples](https://github.com/sebas77/Svelto.MiniExamples), in order: No 5, No 2, No 7, No 4, No 6, No 1 (optionally the other ones). **_Study all of them even if they are not developed on the platform you intend to use._**
 - Read the following article which is fundamental is you intend to mix ECS with OOP: https://www.sebaslab.com/oop-abstraction-layer-in-a-ecs-centric-application/
 - if you are looking for a quick hello world check this mini example: https://github.com/sebas77/Svelto.MiniExamples/tree/master/Example5-Net-HelloWorld
 - Read the article https://www.sebaslab.com/svelto-ecs-3-3-and-the-new-filters-api/
