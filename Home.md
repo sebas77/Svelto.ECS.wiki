@@ -32,4 +32,40 @@ There is a publicly published mind-map, editable by everyone. The idea is to wri
 
 Note that I won't have any time to work on documentation as I will always be busy writing more articles on [sebaslab.com](https://sebaslab.com), developing more Svelto.ECS features and writing new mini-examples and unit tests. Documentation is going to be absolutely a community-based effort, so your best chance is to share your insights on our discord channel.
 
+## Unity Installation Note:
+
+if you are installing Svelto.ECS manually and not through OUPM, you need to add this in your manifest:
+```
+,
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "org.nuget.system.runtime.compilerservices.unsafe"
+      ]
+    }
+  ]
+```
+
+looking like:
+
+```
+{
+  "dependencies": {
+...
+  },
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "org.nuget.system.runtime.compilerservices.unsafe"
+      ]
+    }
+  ]
+}
+
+```
+
 The old wiki is still linked just for reference: https://github.com/sebas77/Svelto.ECS/wiki/Old-Wiki,-Svelto-1.x-and-2.x
